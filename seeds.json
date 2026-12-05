@@ -1,0 +1,17 @@
+{
+  "cachetools": {
+    "version": "7.3.6", "license": "MIT", "origin": "https://pypi.org/project/cachetools/7.3.6/",
+    "path": "seeds/cachetools", "pythonpath": "src", "tests": ["tests"],
+    "source_globs": ["src/cachetools/*.py"], "exclude": ["src/cachetools/__init__.py"]
+  },
+  "toolz": {
+    "version": "1.2.0", "license": "BSD-3-Clause", "origin": "https://pypi.org/project/toolz/1.2.0/",
+    "path": "seeds/toolz", "pythonpath": ".", "tests": ["toolz/tests"],
+    "source_globs": ["toolz/*.py"], "exclude": ["toolz/_signatures.py", "toolz/compatibility.py", "toolz/__init__.py"]
+  },
+  "tabulate": {
+    "version": "0.10.0", "license": "MIT", "origin": "https://pypi.org/project/tabulate/0.10.0/",
+    "path": "seeds/tabulate", "pythonpath": ".", "tests": ["test"],
+    "source_globs": ["tabulate/__init__.py"], "exclude": []
+  }
+}
