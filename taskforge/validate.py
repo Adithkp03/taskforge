@@ -190,11 +190,12 @@ def validate_all(out: Path, verbose=True, only=None, budget=None, redo=False) ->
         if repo not in ref:
             with Workspace(repo, cfgs[repo]) as ws:
                 ref[repo], _ = baseline(ws)
+        t_start = time.time()
         res = validate_task(tdir, ref[repo], seed=t["seed"])
         results.append(res)
         if verbose:
             print(f"[validate] {res['id']}: {res['status']} {res['reasons']} f2p={res['checks'].get('f2p')} "
-                  f"kill={res['checks'].get('kill_ratio')}", flush=True)
+                  f"kill={res['checks'].get('kill_ratio')} t={time.time()-t_start:.0f}s", flush=True)
     pending = len(list((out / "tasks").iterdir())) - len(results)
     summary = {"pending": pending, "accepted": sum(r["status"] == "accepted" for r in results),
                "rejected": sum(r["status"] == "rejected" for r in results), "total": len(results)}

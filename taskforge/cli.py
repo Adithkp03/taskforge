@@ -20,6 +20,13 @@ def main(argv=None):
     v.add_argument("--only", nargs="*", default=None)
     v.add_argument("--budget", type=float, default=None)
     v.add_argument("--redo", action="store_true")
+    e = sub.add_parser("evaluate", help="score a solver on validated tasks")
+    e.add_argument("--out", default="out")
+    e.add_argument("--solver", default="oracle", choices=["oracle", "null", "search", "llm"])
+    e.add_argument("--budget", type=float, default=None)
+    e.add_argument("--redo", action="store_true")
+    r = sub.add_parser("report", help="build the HTML/JSON evidence report")
+    r.add_argument("--out", default="out")
     a = p.parse_args(argv)
     if a.cmd == "generate":
         from .generate import generate_all
@@ -29,3 +36,9 @@ def main(argv=None):
     elif a.cmd == "validate":
         from .validate import validate_all
         print(json.dumps(validate_all(Path(a.out), only=set(a.only) if a.only else None, budget=a.budget, redo=a.redo), indent=2))
+    elif a.cmd == "evaluate":
+        from .evaluate import evaluate_all
+        print(json.dumps(evaluate_all(Path(a.out), a.solver, a.budget, a.redo), indent=2))
+    elif a.cmd == "report":
+        from .report import build
+        print(json.dumps(build(Path(a.out)), indent=2))
