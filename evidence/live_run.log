@@ -1,0 +1,27 @@
+[00:54:19] baseline green: 2434 tests at cf19179e8e2fd54c601378cec9e0d21bb12b6fb1
+[00:54:19] == task 1/1: proposing (index 0)
+[00:54:21] spec: CliRunner environment inheritance filter support [clirunner_env_filter]
+[00:54:35] attempt 0: OK
+[00:54:37] instruction issues: instruction contains implementation line: env_filter: cabc.Container[str] | cabc.Callable[[str, str], 
+[00:54:38] instruction issues: instruction contains implementation line: env_filter: cabc.Container[str] | cabc.Callable[[str, str], 
+[00:54:40] instruction issues: instruction contains implementation line: env_filter: cabc.Container[str] | cabc.Callable[[str, str], 
+[00:54:40] instruction still has issues; rejecting task
+[00:54:40] == task 1/1: proposing (index 1)
+[00:54:42] spec: Structured Error Formatting Mode [structured_errors]
+[00:54:48] attempt 0: rejected ['edit_failed']
+[00:54:53] attempt 1: rejected ['edit_failed']
+[00:54:58] baseline green: 2434 tests at cf19179e8e2fd54c601378cec9e0d21bb12b6fb1
+[00:54:58] == task 1/1: proposing (index 2)
+[00:55:00] spec: HexParamType for Hexadecimal Integers [hex_param_type]
+[00:55:06] attempt 0: rejected ['no_new_tests_collected']
+[00:55:11] attempt 1: rejected ['no_new_tests_collected']
+[00:55:15] attempt 2: rejected ['no_new_tests_collected']
+[00:55:20] attempt 3: rejected ['no_new_tests_collected']
+[00:55:24] attempt 4: rejected ['edit_failed']
+[00:55:25] == task 1/1: proposing (index 3)
+[00:55:26] spec: Mutually Exclusive Option Groups [mutually_exclusive]
+[00:55:43] attempt 0: rejected ['exception']
+[00:55:53] attempt 1: rejected ['oracle_fails_own_tests']
+[00:56:05] attempt 2: OK
+[00:56:07] ACCEPTED click-feat-01-mutually-exclusive: f2p=6 mutation=1.0 lines=37
+[00:56:07] done: 1 accepted

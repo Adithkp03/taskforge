@@ -1,0 +1,128 @@
+diff --git a/src/click/__init__.py b/src/click/__init__.py
+index a34ab02..10796da 100644
+--- a/src/click/__init__.py
++++ b/src/click/__init__.py
+@@ -55,6 +55,7 @@ from .termui import style as style
+ from .termui import unstyle as unstyle
+ from .types import BOOL as BOOL
+ from .types import Choice as Choice
++from .types import RestrictedChoice as RestrictedChoice
+ from .types import DateTime as DateTime
+ from .types import File as File
+ from .types import FLOAT as FLOAT
+diff --git a/src/click/types.py b/src/click/types.py
+index b6e98a9..31e3fbc 100644
+--- a/src/click/types.py
++++ b/src/click/types.py
+@@ -339,6 +339,111 @@ else:
+         case_sensitive: bool
+ 
+ 
++class RestrictedChoice(ParamType[str]):
++    """The RestrictedChoice type allows case-sensitive or case-insensitive
++    matching against a dynamic or static collection of allowed choices
++    with custom suggestions for close matches.
++
++    :param choices: A sequence of strings or a callable returning a sequence
++                    of strings evaluated at runtime.
++    :param case_sensitive: Set to false to make choices case-insensitive.
++                           Defaults to true.
++
++    .. versionadded:: 8.5.1
++    """
++
++    name: str = "choice"
++
++    choices: cabc.Sequence[str] | cabc.Callable[[], cabc.Sequence[str]]
++    case_sensitive: bool
++
++    def __init__(
++        self,
++        choices: cabc.Sequence[str] | cabc.Callable[[], cabc.Sequence[str]],
++        case_sensitive: bool = True,
++    ) -> None:
++        self.choices = choices
++        self.case_sensitive = case_sensitive
++
++    def _get_choices(self) -> list[str]:
++        if callable(self.choices):
++            return list(self.choices())
++        return list(self.choices)
++
++    def get_metavar(self, param: Parameter, ctx: Context) -> str | None:
++        choices_list = self._get_choices()
++        if param.param_type_name == "option" and not param.show_choices:  # type: ignore[attr-defined]
++            choice_metavars = [convert_type(type(choice)).name.upper() for choice in choices_list]
++            choices_str = "|".join([*dict.fromkeys(choice_metavars)])
++        else:
++            choices_str = "|".join([str(i) for i in choices_list])
++
++        if param.required and param.param_type_name == "argument":
++            return f"{{{choices_str}}}"
++
++        return f"[{choices_str}]"
++
++    def get_missing_message(self, param: Parameter, ctx: Context | None) -> str:
++        return _("Choose from:\n\t{choices}").format(
++            choices=",\n\t".join(self._get_choices())
++        )
++
++    def convert(
++        self, value: t.Any, param: Parameter | None, ctx: Context | None
++    ) -> str:
++        str_val = str(value)
++        choices_list = self._get_choices()
++
++        if self.case_sensitive:
++            if str_val in choices_list:
++                return str_val
++        else:
++            lower_map = {c.lower(): c for c in choices_list}
++            if str_val.lower() in lower_map:
++                return lower_map[str_val.lower()]
++
++        # Find suggestion
++        suggestion = None
++        best_dist = 3
++        target = str_val if self.case_sensitive else str_val.lower()
++
++        for c in choices_list:
++            cand = c if self.case_sensitive else c.lower()
++            # simple levenshtein or character diff / difflib check
++            dist = _string_distance(target, cand)
++            if dist < best_dist:
++                best_dist = dist
++                suggestion = c
++
++        choices_str = ", ".join(map(repr, choices_list))
++        msg = f"{value!r} is not one of {choices_str}."
++        if suggestion is not None:
++            msg += f" Did you mean {suggestion!r}?"
++
++        self.fail(msg, param=param, ctx=ctx)
++
++    def __repr__(self) -> str:
++        choices_val = self.choices() if callable(self.choices) else self.choices
++        return _("RestrictedChoice({choices})").format(choices=list(choices_val))
++
++
++def _string_distance(a: str, b: str) -> int:
++    if len(a) < len(b):
++        return _string_distance(b, a)
++    if len(b) == 0:
++        return len(a)
++    previous_row = range(len(b) + 1)
++    for i, c1 in enumerate(a):
++        current_row = [i + 1]
++        for j, c2 in enumerate(b):
++            insertions = previous_row[j + 1] + 1
++            deletions = current_row[j] + 1
++            substitutions = previous_row[j] + (c1 != c2)
++            current_row.append(min(insertions, deletions, substitutions))
++        previous_row = current_row
++    return previous_row[-1]
++
++
+ class Choice(ParamType[_ValueT_co], t.Generic[_ValueT_co]):
+     """The choice type allows a value to be checked against a fixed set
+     of supported values.

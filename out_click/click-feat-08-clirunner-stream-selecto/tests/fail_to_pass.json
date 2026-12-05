@@ -1,0 +1,10 @@
+[
+ "tests/test_tf_clirunner_stream_selecto.py::test_output_capture_mode_separated_default",
+ "tests/test_tf_clirunner_stream_selecto.py::test_output_capture_mode_with_fd",
+ "tests/test_tf_clirunner_stream_selecto.py::test_output_capture_modes[combined-out\\nerr\\n--True]",
+ "tests/test_tf_clirunner_stream_selecto.py::test_output_capture_modes[separated-out\\n-err\\n-True]",
+ "tests/test_tf_clirunner_stream_selecto.py::test_output_capture_modes[stderr_only--err\\n-True]",
+ "tests/test_tf_clirunner_stream_selecto.py::test_output_capture_modes[stdout_only-out\\n--True]",
+ "tests/test_tf_clirunner_stream_selecto.py::test_result_properties_respect_routing",
+ "tests/test_tf_clirunner_stream_selecto.py::test_runner_invalid_output_capture_mode"
+]

@@ -1,0 +1,8 @@
+[
+ "tests/test_tf_restricted_choice.py::test_restricted_choice_case_insensitive",
+ "tests/test_tf_restricted_choice.py::test_restricted_choice_cli_validation",
+ "tests/test_tf_restricted_choice.py::test_restricted_choice_default_case_sensitive",
+ "tests/test_tf_restricted_choice.py::test_restricted_choice_dynamic",
+ "tests/test_tf_restricted_choice.py::test_restricted_choice_metavar_and_help",
+ "tests/test_tf_restricted_choice.py::test_restricted_choice_suggestion"
+]

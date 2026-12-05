@@ -10,3 +10,7 @@ out_click/click-feat-04-exc-chain-metadata/task.toml [shared-verifier] Verifier 
 out_click/click-feat-05-email-param-type/task.toml [shared-verifier] Verifier shares the agent sandbox; set verifier.environment_mode = "separate", including shared step overrides.
 ## out_click/click-feat-06-terminal-spinner
 out_click/click-feat-06-terminal-spinner/task.toml [shared-verifier] Verifier shares the agent sandbox; set verifier.environment_mode = "separate", including shared step overrides.
+## out_click/click-feat-07-restricted-choice
+out_click/click-feat-07-restricted-choice/task.toml [shared-verifier] Verifier shares the agent sandbox; set verifier.environment_mode = "separate", including shared step overrides.
+## out_click/click-feat-08-clirunner-stream-selecto
+out_click/click-feat-08-clirunner-stream-selecto/task.toml [shared-verifier] Verifier shares the agent sandbox; set verifier.environment_mode = "separate", including shared step overrides.

@@ -1,0 +1,72 @@
+diff --git a/src/click/testing.py b/src/click/testing.py
+index 58696e9..3f7b226 100644
+--- a/src/click/testing.py
++++ b/src/click/testing.py
+@@ -26,6 +26,8 @@ if sys.platform == "win32":
+     CaptureMode: t.TypeAlias = t.Literal["sys"]  # pyright: ignore[reportRedeclaration]
+ else:
+     CaptureMode: t.TypeAlias = t.Literal["sys", "fd"]  # pyright: ignore[reportRedeclaration]
++
++OutputCaptureMode: t.TypeAlias = t.Literal["separated", "stdout_only", "stderr_only", "combined"]
+ ExceptionInfo: t.TypeAlias = tuple[type[BaseException], BaseException, TracebackType]
+ 
+ 
+@@ -355,6 +357,7 @@ class CliRunner:
+     echo_stdin: bool
+     catch_exceptions: bool
+     capture: CaptureMode
++    output_capture_mode: OutputCaptureMode
+ 
+     def __init__(
+         self,
+@@ -363,6 +366,7 @@ class CliRunner:
+         echo_stdin: bool = False,
+         catch_exceptions: bool = True,
+         capture: CaptureMode = "sys",
++        output_capture_mode: OutputCaptureMode = "separated",
+     ) -> None:
+         if capture not in {"sys", "fd"}:
+             raise ValueError(
+@@ -372,11 +376,16 @@ class CliRunner:
+             raise ValueError(
+                 f"capture={capture!r} is not supported on Windows. Use 'sys'."
+             )
++        if output_capture_mode not in {"separated", "stdout_only", "stderr_only", "combined"}:
++            raise ValueError(
++                f"output_capture_mode={output_capture_mode!r} is not valid. Choose from 'separated', 'stdout_only', 'stderr_only', or 'combined'."
++            )
+         self.charset = charset
+         self.env = env or {}
+         self.echo_stdin = echo_stdin
+         self.catch_exceptions = catch_exceptions
+         self.capture = capture
++        self.output_capture_mode = output_capture_mode
+ 
+     def get_default_prog_name(self, cli: Command) -> str:
+         """Given a command object it will return the default program name
+@@ -722,10 +731,23 @@ class CliRunner:
+                     if fd_err:
+                         outstreams[1].write(fd_err)
+ 
+-                stdout = outstreams[0].getvalue()
+-                stderr = outstreams[1].getvalue()
++                raw_stdout = outstreams[0].getvalue()
++                raw_stderr = outstreams[1].getvalue()
+                 output = outstreams[2].getvalue()
+ 
++                if self.output_capture_mode == "stdout_only":
++                    stdout = raw_stdout
++                    stderr = b""
++                elif self.output_capture_mode == "stderr_only":
++                    stdout = b""
++                    stderr = raw_stderr
++                elif self.output_capture_mode == "combined":
++                    stdout = output
++                    stderr = b""
++                else:
++                    stdout = raw_stdout
++                    stderr = raw_stderr
++
+         return Result(
+             runner=self,
+             stdout_bytes=stdout,

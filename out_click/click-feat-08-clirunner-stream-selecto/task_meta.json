@@ -1,0 +1,94 @@
+{
+ "id": "click-feat-08-clirunner-stream-selecto",
+ "title": "CliRunner Command Output Stream Capture Selector",
+ "slug": "clirunner_stream_selecto",
+ "summary": "Adds output stream separation control to CliRunner and Result to selectively capture or combine stdout and stderr during test execution.",
+ "spec": {
+  "title": "CliRunner Command Output Stream Capture Selector",
+  "slug": "clirunner_stream_selecto",
+  "summary": "Adds output stream separation control to CliRunner and Result to selectively capture or combine stdout and stderr during test execution.",
+  "behaviours": [
+   "CliRunner accepts an `output_capture_mode` parameter ('separated', 'stdout_only', 'stderr_only', or 'combined') defaulting to 'separated'.",
+   "When `output_capture_mode='stdout_only'`, stderr writes are discarded or not captured into `result.stderr_bytes`, returning empty stderr.",
+   "When `output_capture_mode='stderr_only'`, stdout writes are discarded or not captured into `result.stdout_bytes`, returning empty stdout.",
+   "When `output_capture_mode='combined'`, both stdout and stderr are merged exclusively into `result.stdout_bytes` while `result.stderr_bytes` remains empty.",
+   "Passing an invalid `output_capture_mode` string value to `CliRunner` raises a `ValueError` with a descriptive error message.",
+   "Result objects correctly expose properties matching the configured capture mode behavior without altering legacy attributes."
+  ],
+  "api": [
+   "CliRunner.__init__(self, charset='utf-8', env=None, echo_stdin=False, catch_exceptions=True, capture='sys', output_capture_mode='separated')",
+   "Result attributes and properties respect the selected stream capture routing configuration."
+  ],
+  "files": [
+   "src/click/testing.py"
+  ]
+ },
+ "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+ "f2p": 8,
+ "p2p": 2434,
+ "new_names": [],
+ "added_lines": 24,
+ "mutation": {
+  "tried": 10,
+  "killed": 10,
+  "survived": 0,
+  "invalid": 0,
+  "kill_ratio": 1.0,
+  "detail": [
+   [
+    "src/click/testing.py",
+    "negate_if@L379",
+    "killed"
+   ],
+   [
+    "src/click/testing.py",
+    "compare@L379",
+    "killed"
+   ],
+   [
+    "src/click/testing.py",
+    "negate_if@L738",
+    "killed"
+   ],
+   [
+    "src/click/testing.py",
+    "compare@L738",
+    "killed"
+   ],
+   [
+    "src/click/testing.py",
+    "negate_if@L741",
+    "killed"
+   ],
+   [
+    "src/click/testing.py",
+    "compare@L741",
+    "killed"
+   ],
+   [
+    "src/click/testing.py",
+    "negate_if@L744",
+    "killed"
+   ],
+   [
+    "src/click/testing.py",
+    "compare@L744",
+    "killed"
+   ],
+   [
+    "src/click/testing.py",
+    "const@L734",
+    "killed"
+   ],
+   [
+    "src/click/testing.py",
+    "const@L735",
+    "killed"
+   ]
+  ]
+ },
+ "full_suite": {
+  "passed": 2467,
+  "regressions": 0
+ }
+}

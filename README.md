@@ -8,7 +8,7 @@ An LLM designs a feature and writes a reference implementation plus hidden tests
 gates then decide whether the task is accepted. Nothing reaches `out_click/` unless every gate passes.
 
 - Target repo: `pallets/click` 8.5.1, `base_commit = cf19179e8e2fd54c601378cec9e0d21bb12b6fb1` (unmodified; the baseline suite is green before any task is made).
-- Output: 6 Harbor 0.25 task packages in `out_click/click-feat-01..06-*`.
+- Output: 8 Harbor 0.25 task packages in `out_click/click-feat-01..08-*`.
 - Local replay of the Harbor contract: every task scores **nop 0.0** and **oracle 1.0** (`evidence/replay_validation.txt`).
 - `harbor lint` (harbor 0.25.0): clean except one shared-verifier warning (`evidence/harbor_lint.txt`).
 - Model use is declared in `docs/TECHNICAL.md` (Gemini free tier only, no billing).
@@ -57,7 +57,7 @@ Generation is resumable (`attempts.jsonl` records every attempt with its reject 
 ## Layout
 
 - `featureforge/` pipeline (propose, implement, validate, instruction, export)
-- `out_click/` accepted tasks, `attempts.jsonl` (all 77 attempts), `validation_matrix.json`, `blind_solver.json`
+- `out_click/` accepted tasks, `attempts.jsonl` (all attempts), `validation_matrix.json`, `blind_solver.json`
 - `scripts/` judge scripts; `evidence/` captured outputs; `docs/TECHNICAL.md` design, models, limits
 - `legacy/` earlier TaskForge v1 (bugfix tasks on mutated repos). Not part of this submission.
 

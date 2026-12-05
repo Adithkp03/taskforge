@@ -1,0 +1,84 @@
+{
+ "id": "click-feat-07-restricted-choice",
+ "title": "Restricted Value Choice Parameter Type",
+ "slug": "restricted_choice",
+ "summary": "Adds a new RestrictedChoice parameter type that allows case-sensitive or case-insensitive matching against a dynamic or static collection of allowed choices with custom suggestions for close matches.",
+ "spec": {
+  "title": "Restricted Value Choice Parameter Type",
+  "slug": "restricted_choice",
+  "summary": "Adds a new RestrictedChoice parameter type that allows case-sensitive or case-insensitive matching against a dynamic or static collection of allowed choices with custom suggestions for close matches.",
+  "behaviours": [
+   "RestrictedChoice by default performs case-sensitive matching against the provided choices collection and raises BadParameter if the value is not present.",
+   "When case_sensitive=False is passed, RestrictedChoice matches inputs case-insensitively and returns the canonical case from the choices list.",
+   "When an invalid choice is provided, the error message includes a helpful suggestion if a sufficiently close match exists using string distance similarity.",
+   "RestrictedChoice accepts a callable returning a dynamic collection of choices evaluated at runtime during validation.",
+   "Metavar and help formatting correctly reflect the available choices, formatting them appropriately in usage and error descriptions."
+  ],
+  "api": [
+   "class RestrictedChoice(ParamType): def __init__(self, choices: cabc.Sequence[str] | cabc.Callable[[], cabc.Sequence[str]], case_sensitive: bool = True): ..."
+  ],
+  "files": [
+   "src/click/types.py"
+  ]
+ },
+ "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+ "f2p": 6,
+ "p2p": 2434,
+ "new_names": [
+  "RestrictedChoice"
+ ],
+ "added_lines": 106,
+ "mutation": {
+  "tried": 8,
+  "killed": 6,
+  "survived": 2,
+  "invalid": 0,
+  "kill_ratio": 0.75,
+  "detail": [
+   [
+    "src/click/types.py",
+    "negate_if@L431",
+    "killed"
+   ],
+   [
+    "src/click/types.py",
+    "negate_if@L381",
+    "killed"
+   ],
+   [
+    "src/click/types.py",
+    "compare@L431",
+    "killed"
+   ],
+   [
+    "src/click/types.py",
+    "boolop@L375",
+    "killed"
+   ],
+   [
+    "src/click/types.py",
+    "negate_if@L414",
+    "killed"
+   ],
+   [
+    "src/click/types.py",
+    "compare@L398",
+    "killed"
+   ],
+   [
+    "src/click/types.py",
+    "arith@L437",
+    "survived"
+   ],
+   [
+    "src/click/types.py",
+    "const@L439",
+    "survived"
+   ]
+  ]
+ },
+ "full_suite": {
+  "passed": 2465,
+  "regressions": 0
+ }
+}

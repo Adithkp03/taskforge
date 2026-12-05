@@ -5,3 +5,5 @@ click-feat-03-help-section-divider       0.0      1.0      OK
 click-feat-04-exc-chain-metadata         0.0      1.0      OK
 click-feat-05-email-param-type           0.0      1.0      OK
 click-feat-06-terminal-spinner           0.0      1.0      OK
+click-feat-07-restricted-choice          0.0      1.0      OK
+click-feat-08-clirunner-stream-selecto   0.0      1.0      OK
