@@ -1,0 +1,11 @@
+[
+ "tests/test_tf_multi_choice_prompt.py::test_prompt_choices_default_multi",
+ "tests/test_tf_multi_choice_prompt.py::test_prompt_choices_default_single",
+ "tests/test_tf_multi_choice_prompt.py::test_prompt_choices_empty_choices_raises",
+ "tests/test_tf_multi_choice_prompt.py::test_prompt_choices_invalid_entry_reprompt",
+ "tests/test_tf_multi_choice_prompt.py::test_prompt_choices_item_show_func",
+ "tests/test_tf_multi_choice_prompt.py::test_prompt_choices_non_tty_multi",
+ "tests/test_tf_multi_choice_prompt.py::test_prompt_choices_non_tty_single",
+ "tests/test_tf_multi_choice_prompt.py::test_prompt_choices_tty_navigation_multi",
+ "tests/test_tf_multi_choice_prompt.py::test_prompt_choices_tty_navigation_single"
+]

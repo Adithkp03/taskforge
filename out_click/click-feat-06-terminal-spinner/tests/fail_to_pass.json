@@ -1,0 +1,8 @@
+[
+ "tests/test_tf_terminal_spinner.py::test_spinner_attribute_text_update",
+ "tests/test_tf_terminal_spinner.py::test_spinner_custom_parameters",
+ "tests/test_tf_terminal_spinner.py::test_spinner_empty_frames",
+ "tests/test_tf_terminal_spinner.py::test_spinner_exception_handling",
+ "tests/test_tf_terminal_spinner.py::test_spinner_non_tty_silent",
+ "tests/test_tf_terminal_spinner.py::test_spinner_tty_animation"
+]

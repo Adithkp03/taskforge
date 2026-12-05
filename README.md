@@ -1,64 +1,64 @@
-# TaskForge: a Coding Task Factory
+# FeatureForge (TaskForge v2): Coding Task Factory for pallets/click
 
-Team **Vanquishers** (Adith K P, Pradyodh P Nambiar, Akash Rajeev, Abindas P). Innodata AI Hackathon, Challenge 1.
+Team Vanquishers: Adith K P, Pradyodh P Nambiar, Akash Rajeev, Abindas P.
+Innodata AI Hackathon, Challenge 1 (Coding Task Factory).
 
-TaskForge turns real open-source Python repositories into **verified, varied, reproducible coding tasks** for evaluating coding agents. It needs no LLM and no network at run time. Every task is checked by actually running code, not by trusting a model.
+FeatureForge turns a pinned open-source repo into Harbor-format **new-feature** coding tasks.
+An LLM designs a feature and writes a reference implementation plus hidden tests. Deterministic
+gates then decide whether the task is accepted. Nothing reaches `out_click/` unless every gate passes.
 
-## What it produces
+- Target repo: `pallets/click` 8.5.1, `base_commit = cf19179e8e2fd54c601378cec9e0d21bb12b6fb1` (unmodified; the baseline suite is green before any task is made).
+- Output: 6 Harbor 0.25 task packages in `out_click/click-feat-01..06-*`.
+- Local replay of the Harbor contract: every task scores **nop 0.0** and **oracle 1.0** (`evidence/replay_validation.txt`).
+- `harbor lint` (harbor 0.25.0): clean except one shared-verifier warning (`evidence/harbor_lint.txt`).
+- Model use is declared in `docs/TECHNICAL.md` (Gemini free tier only, no billing).
 
-Each task (`tasks/<id>/`) holds:
-
-| file | purpose |
-|---|---|
-| `statement.md` | what the solver sees: symptom or spec, failing tests, acceptance criteria |
-| `unsolved.patch` | applied to the seed repo to create the broken or stubbed state |
-| `reference.patch` | the known-good solution (reverses `unsolved.patch`) |
-| `hidden/test_tf_generated.py` | extra differential tests generated from the correct code, never shown to the solver |
-| `task.json` | metadata, difficulty, operators used, answer key |
-| `validation.json` | result of every validation check |
-
-Two task types: **bugfix** (a seeded defect, 1 to k edits) and **implement** (a function body removed, solver rewrites it from its docstring and tests).
-
-Seeds (vendored, trimmed sdists): cachetools 7.3.6 (MIT), toolz 1.2.0 (BSD-3), tabulate 0.10.0 (MIT).
-
-## Quick start
+## Task package layout (Harbor 0.25)
 
 ```
-python -m venv .venv && . .venv/bin/activate
-pip install -r requirements.txt
-python -m taskforge generate --seed 42 --per-repo 24 --out out     # resumable, deterministic
-python -m taskforge validate --out out                             # resumable
-python -m taskforge evaluate --out out --solver oracle             # also: null, search, llm
-python -m taskforge report   --out out                             # out/report/index.html
-python -m pytest tests -q
+out_click/click-feat-NN-slug/
+  instruction.md            what the agent sees (feature spec, no implementation)
+  task.toml                 schema 1.4, 40-char base_commit, repository, authors
+  environment/Dockerfile    python:3.12-slim, clones click, checks out base_commit, asserts the hash
+  solution/solve.sh         oracle: git apply solution.patch
+  solution/solution.patch   reference implementation (src/click only)
+  tests/test.sh             copies hidden tests into the repo, runs the full suite, writes reward.txt
+  tests/test_tf_<slug>.py   hidden feature tests
+  tests/fail_to_pass.json   new tests that fail on base_commit and pass with the patch
+  tests/pass_to_pass.json   existing tests that must keep passing
+  tests/grade.py, tf_plugin.py   reward = 1.0 only if all fail_to_pass pass and no pass_to_pass breaks
+  task_meta.json            spec, mutation stats, validation record
 ```
-`--budget SECONDS` on generate, validate and evaluate stops early; re-run to resume. Docker: `docker build -t taskforge . && docker run taskforge --help`.
 
-The optional `llm` solver uses Gemini if `GEMINI_API_KEY` is set (free tier is enough). Nothing else depends on it.
+## Validate (for judges)
 
-## Sample outputs and evidence
+Docker, official Harbor:
+```
+python3.12 -m venv .venv && . .venv/bin/activate
+pip install 'harbor==0.25.*'
+scripts/run_validation.sh out_click      # lint, then harbor run -a nop and -a oracle per task
+```
+No Docker (same test.sh and solve.sh, run on a fresh checkout of base_commit):
+```
+git clone https://github.com/pallets/click && pip install -e click pytest==8.4.1
+PY=$(which python) scripts/replay_validation.sh out_click click
+```
 
-`sample_out/` is the complete run for seed 42: 62 tasks, `results/*.json`, `report/index.html` (open it in a browser), `report/metrics.json`, `repro.json`.
+## Regenerate
 
-| measure | result |
-|---|---|
-| tasks generated / accepted / rejected | 62 / 61 / 1 (rejected: statement leaked the fix) |
-| mean mutant kill ratio of the test suite per task | 0.926 (gate 0.4) |
-| oracle solver (reference patch) | 61 / 61 resolved |
-| null solver (changes nothing) | 0 / 61 |
-| search solver (non-LLM spectrum fault localisation + edit search) | 24 / 61 (24 / 38 bugfix, 0 / 23 implement) |
-| reproducibility | two independent `--fresh` runs give identical `content_sha256` |
-| variation | 8 mutation operators, 38 distinct functions in 9 files, 61 distinct patches, 20 easy / 27 medium / 14 hard |
-
-The gap between oracle (61), search (24) and null (0) shows tasks are solvable, not trivial, and not passable by doing nothing.
+```
+export GEMINI_API_KEY=...   # free-tier key
+python -m featureforge generate --n 6 --seed 1 --out out_click --work /tmp/ffwork
+python -m featureforge emulate --out out_click     # nop/oracle replay
+python -m featureforge blind --out out_click       # blind-solver difficulty check
+```
+Generation is resumable (`attempts.jsonl` records every attempt with its reject reason).
 
 ## Layout
 
-```
-taskforge/   mutate.py analyze.py gentests.py stmt.py generate.py validate.py solvers.py evaluate.py report.py seeds.py pytest_tf.py cli.py
-seeds/       vendored seed repositories
-tests/       unit tests for the factory itself, including negative tests for the validator
-docs/TECHNICAL.md   design and validation write-up
-```
+- `featureforge/` pipeline (propose, implement, validate, instruction, export)
+- `out_click/` accepted tasks, `attempts.jsonl` (all 77 attempts), `validation_matrix.json`, `blind_solver.json`
+- `scripts/` judge scripts; `evidence/` captured outputs; `docs/TECHNICAL.md` design, models, limits
+- `legacy/` earlier TaskForge v1 (bugfix tasks on mutated repos). Not part of this submission.
 
-Licence notes: seed repositories keep their own licences (see each folder).
+Honest limits are in `docs/TECHNICAL.md`, section "Limits".

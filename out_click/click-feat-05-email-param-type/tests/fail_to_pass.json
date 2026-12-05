@@ -1,0 +1,15 @@
+[
+ "tests/test_tf_email_param_type.py::test_email_allowed_domains",
+ "tests/test_tf_email_param_type.py::test_email_basic_valid",
+ "tests/test_tf_email_param_type.py::test_email_cli_allowed_domains_integration",
+ "tests/test_tf_email_param_type.py::test_email_cli_integration",
+ "tests/test_tf_email_param_type.py::test_email_info_dict",
+ "tests/test_tf_email_param_type.py::test_email_invalid_format[@missinglocal.com]",
+ "tests/test_tf_email_param_type.py::test_email_invalid_format[]",
+ "tests/test_tf_email_param_type.py::test_email_invalid_format[invalid@domain..com]",
+ "tests/test_tf_email_param_type.py::test_email_invalid_format[missingdomain@]",
+ "tests/test_tf_email_param_type.py::test_email_invalid_format[plainstring]",
+ "tests/test_tf_email_param_type.py::test_email_invalid_format[too@@many@signs.com]",
+ "tests/test_tf_email_param_type.py::test_email_repr",
+ "tests/test_tf_email_param_type.py::test_email_whitespace_stripping"
+]

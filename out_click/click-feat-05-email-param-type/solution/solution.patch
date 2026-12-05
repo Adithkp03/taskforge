@@ -1,0 +1,110 @@
+diff --git a/src/click/__init__.py b/src/click/__init__.py
+index a34ab02..2701572 100644
+--- a/src/click/__init__.py
++++ b/src/click/__init__.py
+@@ -66,6 +66,9 @@ from .types import Path as Path
+ from .types import STRING as STRING
+ from .types import Tuple as Tuple
+ from .types import UNPROCESSED as UNPROCESSED
++from .types import EMAIL as EMAIL
++from .types import Email as Email
++from .types import EmailInfoDict as EmailInfoDict
+ from .types import UUID as UUID
+ from .utils import echo as echo
+ from .utils import format_filename as format_filename
+diff --git a/src/click/types.py b/src/click/types.py
+index b6e98a9..28bd671 100644
+--- a/src/click/types.py
++++ b/src/click/types.py
+@@ -1430,6 +1430,91 @@ BOOL: t.Final[BoolParamType] = BoolParamType()
+ UUID: t.Final[UUIDParameterType] = UUIDParameterType()
+ 
+ 
++class EmailInfoDict(ParamTypeInfoDict):
++    allowed_domains: tuple[str, ...] | None
++
++
++class Email(ParamType[str]):
++    """The Email parameter type validates and normalizes email addresses
++    according to format and domain rules.
++
++    .. versionadded:: 8.5.1
++    """
++
++    name = "email"
++
++    allowed_domains: tuple[str, ...] | None
++    normalize_domain: bool
++
++    def __init__(
++        self,
++        allowed_domains: cabc.Iterable[str] | None = None,
++        normalize_domain: bool = True,
++    ) -> None:
++        self.allowed_domains = (
++            tuple(allowed_domains) if allowed_domains is not None else None
++        )
++        self.normalize_domain = normalize_domain
++
++    def to_info_dict(self) -> EmailInfoDict:
++        return {
++            "allowed_domains": self.allowed_domains,
++            **super().to_info_dict(),
++        }
++
++    def convert(
++        self, value: t.Any, param: Parameter | None, ctx: Context | None
++    ) -> str:
++        if not isinstance(value, str):
++            value = str(value)
++
++        value = value.strip()
++
++        if value.count("@") != 1 or not value:
++            self.fail(
++                _("{value!r} is not a valid email address.").format(value=value),
++                param,
++                ctx,
++            )
++
++        local_part, domain = value.rsplit("@", 1)
++
++        if not local_part or not domain or domain.startswith(".") or domain.endswith("."):
++            self.fail(
++                _("{value!r} is not a valid email address.").format(value=value),
++                param,
++                ctx,
++            )
++
++        if self.normalize_domain:
++            try:
++                domain = domain.encode("idna").decode("utf-8")
++            except UnicodeError:
++                self.fail(
++                    _("{value!r} is not a valid email address.").format(value=value),
++                    param,
++                    ctx,
++                )
++
++        normalized = f"{local_part}@{domain.lower() if self.normalize_domain else domain}"
++
++        if self.allowed_domains is not None:
++            if domain.lower() not in [d.lower() for d in self.allowed_domains]:
++                self.fail(
++                    _("{value!r} is not a valid email address.").format(value=value),
++                    param,
++                    ctx,
++                )
++
++        return normalized
++
++    def __repr__(self) -> str:
++        return "EMAIL"
++
++
++EMAIL: t.Final[Email] = Email()
++
++
+ class OptionHelpExtra(t.TypedDict, total=False):
+     envvars: tuple[str, ...]
+     default: str

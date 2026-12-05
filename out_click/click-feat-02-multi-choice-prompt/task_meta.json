@@ -1,0 +1,85 @@
+{
+ "id": "click-feat-02-multi-choice-prompt",
+ "title": "Interactive Multiple-Choice Selector Prompt Utility",
+ "slug": "multi_choice_prompt",
+ "summary": "Adds a new interactive multiple-choice selection prompt helper allowing users to select one or more items from a list with arrow navigation or typed numbers.",
+ "spec": {
+  "title": "Interactive Multiple-Choice Selector Prompt Utility",
+  "slug": "multi_choice_prompt",
+  "summary": "Adds a new interactive multiple-choice selection prompt helper allowing users to select one or more items from a list with arrow navigation or typed numbers.",
+  "behaviours": [
+   "prompt_choices() accepts a list of choices and returns the selected choice value when a valid option is chosen.",
+   "prompt_choices() supports multi=True, returning a tuple of selected choice values when multiple options are checked.",
+   "prompt_choices() displays a default value and validates user input against available choices, raising a BadParameter or reprompting on invalid entries.",
+   "prompt_choices() automatically falls back to a plain numbered text menu when stdout or stdin is not connected to a TTY.",
+   "prompt_choices() respects custom item formatting callables to display detailed descriptions alongside choice keys."
+  ],
+  "api": [
+   "def prompt_choices(text: str, choices: cabc.Sequence[V], default: V | cabc.Sequence[V] | None = None, multi: bool = False, item_show_func: t.Callable[[V], str] | None = None, prompt_suffix: str = ': ', show_default: bool = True, err: bool = False) -> V | tuple[V, ...]: ..."
+  ],
+  "files": [
+   "src/click/termui.py",
+   "src/click/__init__.py"
+  ]
+ },
+ "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+ "f2p": 9,
+ "p2p": 2434,
+ "new_names": [
+  "prompt_choices"
+ ],
+ "added_lines": 149,
+ "mutation": {
+  "tried": 8,
+  "killed": 4,
+  "survived": 4,
+  "invalid": 0,
+  "kill_ratio": 0.5,
+  "detail": [
+   [
+    "src/click/termui.py",
+    "negate_if@L191",
+    "killed"
+   ],
+   [
+    "src/click/termui.py",
+    "negate_if@L258",
+    "killed"
+   ],
+   [
+    "src/click/termui.py",
+    "arith@L285",
+    "survived"
+   ],
+   [
+    "src/click/termui.py",
+    "const@L285",
+    "survived"
+   ],
+   [
+    "src/click/termui.py",
+    "negate_if@L251",
+    "survived"
+   ],
+   [
+    "src/click/termui.py",
+    "negate_if@L228",
+    "killed"
+   ],
+   [
+    "src/click/termui.py",
+    "bool@L292",
+    "survived"
+   ],
+   [
+    "src/click/termui.py",
+    "const@L296",
+    "killed"
+   ]
+  ]
+ },
+ "full_suite": {
+  "passed": 2468,
+  "regressions": 0
+ }
+}

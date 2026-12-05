@@ -1,38 +1,83 @@
-# TaskForge technical write-up (Team Vanquishers)
+# FeatureForge technical document
 
-## Goal
-Generate coding tasks that are **working** (run end to end), **accurate** (provably valid, with evidence), and **varied** (not one template repeated).
+Challenge 1, Coding Task Factory. Team Vanquishers.
 
-## Pipeline
-1. **Analyse.** Run each seed's test suite 3 times in an isolated copy; keep only stable passing tests. Trace which tests cover which functions (`pytest_tf.py`, per-test coverage and call tracing).
-2. **Mutate.** `mutate.py` edits source at byte offsets found through the AST and tokens. Operators: compare boundary, compare flip, arithmetic swap, boolean swap, constant off-by-one, boolean literal, condition negation, return negation, plus function body removal for implement tasks. Every mutant must still parse. Edits in one task never overlap.
-3. **Select.** For a candidate function, pick 1 to k sites with a per-attempt seeded RNG. Keep a mutant only if at least one covering test fails. Difficulty comes from k, function complexity and number of failing tests.
-4. **Hidden tests.** `gentests.py` records real call inputs from the traced tests, perturbs them with a seeded RNG, and uses the correct code as oracle (differential tests). These are never shown to the solver and add coverage beyond the visible suite.
-5. **Statement.** `stmt.py` writes the task text deterministically from facts (failing tests, observed error messages, docstring). It never quotes the fix.
-6. **Validate.** `validate.py` runs, for each task:
-   - hidden tests pass on the reference, twice (determinism);
-   - fail-to-pass tests are stable over 2 runs; pass-to-pass tests still pass;
-   - the unsolved state really fails (null solution does not pass);
-   - 8 seeded mutants of the reference: the suite must kill at least 40%, otherwise the tests are too weak to judge a solver;
-   - the statement does not contain removed (solution) lines;
-   - timeouts and hangs reject the task.
-7. **Evaluate.** `evaluate.py` applies a solver, restores pristine tests, installs hidden tests, and scores resolved only if all fail-to-pass pass and nothing breaks.
-8. **Report.** `report.py` writes an HTML and JSON evidence report with variation metrics (operator entropy, distinct functions, statement similarity) and solver results.
+## 1. What it produces
 
-## Determinism
-Everything is seeded (`--seed`), cached per attempt, and ordered. `content_sha256` in the manifest hashes all task files. Two independent fresh runs of the same seed gave the same hash (`repro.json`).
+Harbor 0.25 task packages for **new feature development** on one allowed repo (pallets/click 8.5.1,
+commit `cf19179e8e2fd54c601378cec9e0d21bb12b6fb1`). Six tasks are delivered; the pipeline can make more
+(`--n`). Each task is tagged to the commit in `task.toml` (`base_commit`, 40 characters) and its Dockerfile
+checks out that commit and asserts the hash.
 
-## Safety of the runner
-Each test run is a subprocess in its own process group with a wall-clock limit and a per-test timeout; on expiry the whole group is killed. Solvers cannot edit tests: they are restored before scoring.
+## 2. Pipeline
 
-## Validator negative tests
-`tests/test_validator_negative.py` feeds the validator a task with no bug and a task whose statement leaks the fix; both must be rejected. The second test found a real weakness (the leak check ignored short lines), which was fixed (threshold lowered, import lines exempt).
+1. **Baseline.** Clone click, check out the pinned hash, refuse any mismatch, run the full suite
+   (2400+ tests) and record the passing set and a public-API inventory. The repo is never modified.
+2. **Propose** (LLM). Given a focus module, the API inventory and the already-accepted features, design one
+   feature: title, exact new public names, 4 to 8 testable behaviours with exact outputs and error messages.
+   Rules in the prompt: new functionality only (no bug fixes), edits under `src/click` only, offline, 25 to 120 lines.
+3. **Implement** (LLM). Search/replace edits to `src/click` plus a pytest file `tests/test_tf_<slug>.py`.
+   Up to 5 refinement rounds; the failed gate's reason and log go back to the model as feedback.
+4. **Validate** (deterministic, no LLM). An attempt is rejected unless all of these hold:
+   - edits apply, diff has at least 15 added lines, tests parse and use no network or subprocess;
+   - **oracle**: full suite with reference applied is green and no baseline test regresses;
+   - **flaky check**: the new tests give identical results on a second run;
+   - **nop**: on the untouched commit at least 4 new tests fail (fail_to_pass);
+   - **novelty**: new public names do not exist in click at the base commit or upstream HEAD;
+   - **mutation check**: mutate lines added by the reference patch; at least 50 percent of mutants must be
+     killed by the new tests when 4 or more mutants are tried (guards against vacuous tests).
+5. **Instruction** (LLM, then deterministic checks). The model writes `instruction.md` from the spec, the
+   hidden tests' string literals and the new names. Checks reject a draft that omits a new public name, copies
+   an implementation line, or leaves out an error text the tests match. Up to a few redrafts.
+6. **Export.** Writes the Harbor layout above, with `fail_to_pass.json`, `pass_to_pass.json`, `test.sh`,
+   `solve.sh`, Dockerfile and `task.toml`.
 
-## Limits
-- Python only, three seeds, pytest-based.
-- The search solver is a simple baseline, not a strong agent; it cannot do implement tasks.
-- The yield of 62 of 72 requested tasks comes from candidates rejected for no failing covering test or timeouts.
-- The optional LLM solver is untested at scale.
+## 3. Validation
 
-## Extending
-Add a folder under `seeds/` and an entry in `seeds.json` (tests path, source globs, pythonpath), then run the pipeline.
+Official contract: `harbor run -a nop` must give reward 0.0 and `-a oracle` reward 1.0.
+`scripts/run_validation.sh` runs exactly that in Docker. In our build sandbox Docker was not available,
+so we ran `scripts/replay_validation.sh`: it executes each task's own `tests/test.sh` and
+`solution/solve.sh` on a fresh checkout of `base_commit`. Result (all six tasks): nop 0.0, oracle 1.0
+(`evidence/replay_validation.txt`, `out_click/validation_matrix.json`). `harbor lint` on harbor 0.25.0:
+no errors; one warning per task that the verifier shares the agent sandbox (`environment_mode = "shared"`),
+which is how the tests are copied in (`evidence/harbor_lint.txt`).
+
+| task | fail_to_pass tests | mutants killed / tried | nop | oracle | blind solver |
+|---|---|---|---|---|---|
+| click-feat-01-strict-option | 7 | 7 / 11 | 0.0 | 1.0 | 0.14 |
+| click-feat-02-multi-choice-prompt | 9 | 4 / 8 | 0.0 | 1.0 | 0.78 |
+| click-feat-03-help-section-divider | 10 | 13 / 14 | 0.0 | 1.0 | 1.0 |
+| click-feat-04-exc-chain-metadata | 9 | 7 / 7 | 0.0 | 1.0 | 0.0 |
+| click-feat-05-email-param-type | 13 | 9 / 9 | 0.0 | 1.0 | 1.0 |
+| click-feat-06-terminal-spinner | 6 | 4 / 5 | 0.0 | 1.0 | 0.0 |
+
+Funnel: 11 feature specs, 77 implementation attempts, 6 accepted. Reject reasons across the 71
+rejected attempts: oracle fails its own tests 22, no new tests collected 18, weak tests (mutation) 9,
+edit failed to apply 8, name already exists upstream 4, test syntax error 4, too small 4, exception 2
+(`out_click/attempts.jsonl`).
+
+**Blind solver.** As a difficulty signal we gave Gemini flash-lite only `instruction.md` plus the source of the relevant `src/click` files, took one
+single-shot patch (no iteration, no test feedback) and scored it with the same verifier. Rewards 0.14, 0.78, 1.0, 0.0, 1.0, 0.0 show the set spans easy to hard.
+The score is the fraction of fail_to_pass tests passed when no pass_to_pass test breaks.
+
+## 4. Models and tools declared
+
+- **LLM: Google Gemini API, free tier, no billing.** Model chain tried in order, falling back on rate limit
+  or error: `gemini-3.5-flash-lite`, `gemini-flash-lite-latest`, `gemini-3.1-flash-lite`
+  (`featureforge/llm.py`, `FF_MODELS`). Used for: feature proposal, reference implementation and tests,
+  instruction writing, and the blind-solver check. Gate decisions never use an LLM.
+- Tools: Python 3.12, pytest 8.4.1, Harbor 0.25.0 (lint, run), git, Docker (judge side), `uv` for the venv.
+- No other models, services or datasets. Task content is generated from the pinned click source only.
+
+## 5. Limits
+
+- **Docker not run by us.** The nop/oracle numbers above come from the local replay of the same scripts, not
+  from `harbor run` in Docker (no Docker in our sandbox). Please run `scripts/run_validation.sh`.
+- The organizer's own `task.toml` template was not available to us; `task.toml` follows Harbor 0.25 schema 1.4
+  and passes `harbor lint` apart from the shared-verifier warning. `author_email` is a placeholder.
+- Instructions were checked automatically (names, literals, no copied code) but **not reviewed by a human**.
+  Blind-solver scores of 0.0 on tasks 4 and 6 may mean a hard task or an under-specified instruction.
+- Mutation kill ratio is 0.5 to 0.64 on tasks 1 and 2 (threshold 0.5): their tests are weaker than the others.
+- Six tasks from one repo (the challenge asks for five or more). The LLM is nondeterministic: a rerun makes
+  different features. Resume uses `attempts.jsonl` and the accepted set.
+- Task 6 (terminal spinner) depends on terminal behaviour mocked in tests; we ran the suite twice for flakiness only.

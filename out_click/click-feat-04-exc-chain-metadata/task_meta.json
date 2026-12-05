@@ -1,0 +1,81 @@
+{
+ "id": "click-feat-04-exc-chain-metadata",
+ "title": "Exception Chaining & Rich Context Metadata",
+ "slug": "exc_chain_metadata",
+ "summary": "Adds causal exception chaining support and structured diagnostic metadata dictionaries to ClickException and its subclasses for enhanced error reporting.",
+ "spec": {
+  "title": "Exception Chaining & Rich Context Metadata",
+  "slug": "exc_chain_metadata",
+  "summary": "Adds causal exception chaining support and structured diagnostic metadata dictionaries to ClickException and its subclasses for enhanced error reporting.",
+  "behaviours": [
+   "ClickException accepts an optional `cause` exception keyword argument and formats or chains it correctly.",
+   "ClickException.show() outputs the underlying cause details when available, or formats custom metadata if attached.",
+   "UsageError and subclasses accept `cause` and `metadata` dictionary parameters to store structured context like parameter names or command paths.",
+   "ClickException stores a `metadata` attribute containing arbitrary key-value context for debugging or programmatic inspection.",
+   "CliRunner handles exceptions with causes without losing traceback context or clean standard error messaging.",
+   "Formatting custom metadata works correctly when formatting error messages or displaying usage and hints."
+  ],
+  "api": [
+   "ClickException.__init__(self, message: str, *, cause: Exception | None = None, metadata: dict[str, t.Any] | None = None)",
+   "UsageError.__init__(self, message: str, ctx: Context | None = None, *, cause: Exception | None = None, metadata: dict[str, t.Any] | None = None)",
+   "BadParameter.__init__(self, message: str, ctx: Context | None = None, param: Parameter | None = None, param_hint: cabc.Sequence[str] | str | None = None, *, cause: Exception | None = None, metadata: dict[str, t.Any] | None = None)",
+   "FileError.__init__(self, filename: str, hint: str | None = None, *, cause: Exception | None = None, metadata: dict[str, t.Any] | None = None)"
+  ],
+  "files": [
+   "src/click/exceptions.py"
+  ]
+ },
+ "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+ "f2p": 9,
+ "p2p": 2434,
+ "new_names": [],
+ "added_lines": 47,
+ "mutation": {
+  "tried": 7,
+  "killed": 7,
+  "survived": 0,
+  "invalid": 0,
+  "kill_ratio": 1.0,
+  "detail": [
+   [
+    "src/click/exceptions.py",
+    "negate_if@L54",
+    "killed"
+   ],
+   [
+    "src/click/exceptions.py",
+    "negate_if@L65",
+    "killed"
+   ],
+   [
+    "src/click/exceptions.py",
+    "return_none@L68",
+    "killed"
+   ],
+   [
+    "src/click/exceptions.py",
+    "negate_if@L82",
+    "killed"
+   ],
+   [
+    "src/click/exceptions.py",
+    "compare@L54",
+    "killed"
+   ],
+   [
+    "src/click/exceptions.py",
+    "compare@L82",
+    "killed"
+   ],
+   [
+    "src/click/exceptions.py",
+    "compare@L57",
+    "killed"
+   ]
+  ]
+ },
+ "full_suite": {
+  "passed": 2468,
+  "regressions": 0
+ }
+}

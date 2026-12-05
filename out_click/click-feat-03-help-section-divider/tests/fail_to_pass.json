@@ -1,0 +1,12 @@
+[
+ "tests/test_tf_help_section_divider.py::test_constructor_callable_section_divider",
+ "tests/test_tf_help_section_divider.py::test_constructor_string_section_divider",
+ "tests/test_tf_help_section_divider.py::test_section_auto_inserts_divider_when_configured",
+ "tests/test_tf_help_section_divider.py::test_section_no_divider_on_first_section",
+ "tests/test_tf_help_section_divider.py::test_write_divider_custom_char_and_length",
+ "tests/test_tf_help_section_divider.py::test_write_divider_default",
+ "tests/test_tf_help_section_divider.py::test_write_divider_width_clamping[20-25-10]",
+ "tests/test_tf_help_section_divider.py::test_write_divider_width_clamping[30-0-30]",
+ "tests/test_tf_help_section_divider.py::test_write_divider_width_clamping[30-4-26]",
+ "tests/test_tf_help_section_divider.py::test_write_divider_with_indent"
+]

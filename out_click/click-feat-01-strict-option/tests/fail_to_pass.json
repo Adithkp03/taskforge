@@ -1,0 +1,9 @@
+[
+ "tests/test_tf_strict_option.py::test_strict_option_basic_success",
+ "tests/test_tf_strict_option.py::test_strict_option_boolean_validation",
+ "tests/test_tf_strict_option.py::test_strict_option_fallback_callable",
+ "tests/test_tf_strict_option.py::test_strict_option_fallback_default_value",
+ "tests/test_tf_strict_option.py::test_strict_option_multiple_combinations",
+ "tests/test_tf_strict_option.py::test_strict_option_standard_parameters",
+ "tests/test_tf_strict_option.py::test_strict_option_type_failure"
+]

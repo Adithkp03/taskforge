@@ -1,0 +1,58 @@
+{
+ "click-feat-01-strict-option": {
+  "task": "click-feat-01-strict-option",
+  "reward": "0.1429",
+  "summary": {
+   "reward": 0.1429,
+   "f2p_passed": 1,
+   "f2p_total": 7
+  },
+  "p2p_failed": 0,
+  "tail": "it_code\n\ntests/test_tf_strict_option.py:42: AssertionError\n__________________ test_strict_option_fallback_default_value ___________________\n\n    def test_strict_option_fallback_default_value() -> None:\n        @command()\n        @strict_option(\"--count\", type=int, fallback=99)\n        def cli(count: int) -> None:\n            print(f\"COUNT: {count}\")\n    \n        runner = CliRunner()\n        result = runner.invoke(cli, [\"--count\", \"invalid\"])\n>       assert result.exit_code == 0\nE       assert 1 == 0\nE        +  where 1 = <Result TypeError(\"'WrappedType' object is not callable\")>.exit_code\n\ntests/test_tf_strict_option.py:54: AssertionError\n____________________ test_strict_option_boolean_validation _____________________\n\n    def test_strict_option_boolean_validation() -> None:\n        @command()\n        @strict_option(\"--flag\", type=bool)\n        def cli(flag: bool) -> None:\n            print(f\"FLAG: {flag}\")\n    \n        runner = CliRunner()\n        result = runner.invoke(cli, [\"--flag\", \"true\"])\n>       assert result.exit_code == 0\nE       assert 1 == 0\nE        +  where 1 = <Result TypeError(\"'WrappedType' object is not callable\")>.exit_code\n\ntests/test_tf_strict_option.py:82: AssertionError\n___________________ test_strict_option_multiple_combinations ___________________\n\n    def test_strict_option_multiple_combinations() -> None:\n        @command()\n        @strict_option(\"--alpha\", type=int)\n        @strict_option(\"--beta\", type=float)\n        def cli(alpha: int, beta: float) -> None:\n            print(f\"ALPHA: {alpha}, BETA: {beta}\")\n    \n        runner = CliRunner()\n        result = runner.invoke(cli, [\"--alpha\", \"10\", \"--beta\", \"3.14\"])\n>       assert result.exit_code == 0\nE       assert 1 == 0\nE        +  where 1 = <Result TypeError(\"'WrappedType' object is not callable\")>.exit_code\n\ntests/test_tf_strict_option.py:94: AssertionError\n=========================== short test summary info ============================\nFAILED tests/test_tf_strict_option.py::test_strict_option_basic_success - ass...\nFAILED tests/test_tf_strict_option.py::test_strict_option_type_failure - asse...\nFAILED tests/test_tf_strict_option.py::test_strict_option_fallback_callable\nFAILED tests/test_tf_strict_option.py::test_strict_option_fallback_default_value\nFAILED tests/test_tf_strict_option.py::test_strict_option_boolean_validation\nFAILED tests/test_tf_strict_option.py::test_strict_option_multiple_combinations\n6 failed, 2435 passed, 24 skipped, 31000 deselected, 1 xfailed in 5.70s\n"
+ },
+ "click-feat-02-multi-choice-prompt": {
+  "task": "click-feat-02-multi-choice-prompt",
+  "reward": "0.7778",
+  "summary": {
+   "reward": 0.7778,
+   "f2p_passed": 7,
+   "f2p_total": 9
+  },
+  "p2p_failed": 0,
+  "tail": "nkeypatch.setattr(sys.stdin, \"isatty\", lambda: True)\n        chars = iter([\"\\x1b\", \"[\", \"B\", \"\\n\"])\n        monkeypatch.setattr(\"click.termui.getchar\", lambda echo: next(chars))\n    \n        choices = [\"apple\", \"banana\", \"cherry\"]\n        res = prompt_choices(\"Select\", choices=choices)\n>       assert res == \"banana\"\nE       AssertionError: assert 'apple' == 'banana'\nE         \nE         - banana\nE         + apple\n\ntests/test_tf_multi_choice_prompt.py:87: AssertionError\n----------------------------- Captured stdout call -----------------------------\nSelect\n> 1. apple\n  2. banana\n  3. cherry\n\u001b[4A\u001b[JSelect\n> 1. apple\n  2. banana\n  3. cherry\n\u001b[4A\u001b[JSelect\n> 1. apple\n  2. banana\n  3. cherry\n\u001b[4A\u001b[JSelect\n> 1. apple\n  2. banana\n  3. cherry\n\u001b[4A\u001b[JSelect\n  > 1. apple\n    2. banana\n    3. cherry\n___________________ test_prompt_choices_tty_navigation_multi ___________________\n\nmonkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f9b5d9ec4d0>\n\n    def test_prompt_choices_tty_navigation_multi(monkeypatch):\n        monkeypatch.setattr(sys.stdout, \"isatty\", lambda: True)\n        monkeypatch.setattr(sys.stdin, \"isatty\", lambda: True)\n        chars = iter([\" \", \"\\x1b\", \"[\", \"B\", \" \", \"\\n\"])\n        monkeypatch.setattr(\"click.termui.getchar\", lambda echo: next(chars))\n    \n        choices = [\"apple\", \"banana\", \"cherry\"]\n        res = prompt_choices(\"Select\", choices=choices, multi=True)\n>       assert res == (\"apple\", \"banana\")\nE       AssertionError: assert () == ('apple', 'banana')\nE         \nE         Right contains 2 more items, first extra item: 'apple'\nE         Use -v to get more diff\n\ntests/test_tf_multi_choice_prompt.py:98: AssertionError\n----------------------------- Captured stdout call -----------------------------\nSelect\n> [ ] 1. apple\n  [ ] 2. banana\n  [ ] 3. cherry\n\u001b[4A\u001b[JSelect\n> [x] 1. apple\n  [ ] 2. banana\n  [ ] 3. cherry\n\u001b[4A\u001b[JSelect\n> [x] 1. apple\n  [ ] 2. banana\n  [ ] 3. cherry\n\u001b[4A\u001b[JSelect\n> [x] 1. apple\n  [ ] 2. banana\n  [ ] 3. cherry\n\u001b[4A\u001b[JSelect\n> [x] 1. apple\n  [ ] 2. banana\n  [ ] 3. cherry\n\u001b[4A\u001b[JSelect\n> [ ] 1. apple\n  [ ] 2. banana\n  [ ] 3. cherry\n\u001b[4A\u001b[JSelect\n    [ ] 1. apple\n    [ ] 2. banana\n    [ ] 3. cherry\n=========================== short test summary info ============================\nFAILED tests/test_tf_multi_choice_prompt.py::test_prompt_choices_tty_navigation_single\nFAILED tests/test_tf_multi_choice_prompt.py::test_prompt_choices_tty_navigation_multi\n2 failed, 2441 passed, 24 skipped, 31000 deselected, 1 xfailed in 5.74s\n"
+ },
+ "click-feat-03-help-section-divider": {
+  "task": "click-feat-03-help-section-divider",
+  "reward": "1.0",
+  "summary": {
+   "reward": 1.0,
+   "f2p_passed": 10,
+   "f2p_total": 10
+  },
+  "p2p_failed": 0,
+  "tail": []
+ },
+ "click-feat-04-exc-chain-metadata": {
+  "task": "click-feat-04-exc-chain-metadata",
+  "reward": "0.0",
+  "error": "edit failed: syntax error in src/click/exceptions.py: unterminated f-string literal (detected at line 67) (<unknown>, line 67)",
+  "summary": {}
+ },
+ "click-feat-05-email-param-type": {
+  "task": "click-feat-05-email-param-type",
+  "reward": "1.0",
+  "summary": {
+   "reward": 1.0,
+   "f2p_passed": 13,
+   "f2p_total": 13
+  },
+  "p2p_failed": 0,
+  "tail": []
+ },
+ "click-feat-06-terminal-spinner": {
+  "task": "click-feat-06-terminal-spinner",
+  "reward": "0.0",
+  "error": "edit failed: search block in src/click/termui.py matches 2 times (must be exactly 1). First line: '@t.overload'. Closest real line: '@t.overload'. Copy blocks verbatim from the source.",
+  "summary": {}
+ }
+}

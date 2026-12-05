@@ -1,0 +1,71 @@
+diff --git a/src/click/__init__.py b/src/click/__init__.py
+index a34ab02..ecac1a2 100644
+--- a/src/click/__init__.py
++++ b/src/click/__init__.py
+@@ -23,6 +23,7 @@ from .decorators import group as group
+ from .decorators import help_option as help_option
+ from .decorators import make_pass_decorator as make_pass_decorator
+ from .decorators import option as option
++from .decorators import strict_option as strict_option
+ from .decorators import pass_context as pass_context
+ from .decorators import pass_obj as pass_obj
+ from .decorators import password_option as password_option
+diff --git a/src/click/decorators.py b/src/click/decorators.py
+index 0c7b6c4..9626209 100644
+--- a/src/click/decorators.py
++++ b/src/click/decorators.py
+@@ -377,6 +377,54 @@ def option(
+     return decorator
+ 
+ 
++def strict_option(
++    *param_decls: str,
++    fallback: t.Callable[[str], t.Any] | t.Any | None = None,
++    **kwargs: t.Any,
++) -> t.Callable[[FC], FC]:
++    """Attaches a strict option to the command that enforces type parsing strictly
++    and raises a custom BadParameter error with context or falls back/reports
++    diagnostics on conversion failure.
++
++    :param param_decls: Positional parameter declarations.
++    :param fallback: A callable taking the invalid value or a default value to return.
++    :param kwargs: Keyword arguments passed to :func:`option`.
++    """
++    from .types import ParamType, convert_type
++    from .exceptions import BadParameter
++
++    orig_type = kwargs.get("type")
++    converted_base_type = convert_type(orig_type)
++
++    class StrictOptionType(ParamType):
++        def __init__(self, base_type: ParamType) -> None:
++            self.base_type = base_type
++            self.name = getattr(base_type, "name", "string")
++
++        def convert(self, value: t.Any, param: Parameter | None, ctx: Context | None) -> t.Any:
++            try:
++                return self.base_type.convert(value, param, ctx)
++            except (ValueError, TypeError, BadParameter) as exc:
++                if fallback is not None:
++                    if callable(fallback):
++                        try:
++                            return fallback(value)
++                        except Exception:
++                            return fallback
++                    return fallback
++
++                param_name = param.name if param and param.name else (param_decls[0] if param_decls else "option")
++                type_name = getattr(self.base_type, "name", None) or "string"
++                raise BadParameter(
++                    f"{value!r} is not a valid {type_name} for {param_name}.",
++                    ctx=ctx,
++                    param=param,
++                ) from exc
++
++    kwargs["type"] = StrictOptionType(converted_base_type)
++    return option(*param_decls, **kwargs)
++
++
+ def confirmation_option(*param_decls: str, **kwargs: t.Any) -> t.Callable[[FC], FC]:
+     """Add a ``--yes`` option which shows a prompt before continuing if
+     not passed. If the prompt is declined, the program will exit.

@@ -1,0 +1,46 @@
+schema_version = "1.4"
+artifacts = []
+
+[task]
+name = "vanquishers/click-feat-06-terminal-spinner"
+version = "1.0.0"
+description = "Adds a context manager and helper function `spinner` to display an animated loading spinner with custom frames and label text during long-running operations in the terminal."
+authors = [{ name = "Adith K P" }, { name = "Pradyodh P Nambiar" }, { name = "Akash Rajeev" }, { name = "Abindas P" }]
+keywords = ["click", "python", "feature"]
+
+[metadata]
+author_name = "Team Vanquishers"
+author_email = "unknown"
+difficulty = "medium"
+category = "software_engineering"
+tags = ["feature-development", "python", "click"]
+expert_time_estimate_min = 30.0
+junior_time_estimate_min = 90.0
+repository = "https://github.com/pallets/click"
+repository_name = "pallets/click"
+base_commit = "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1"
+base_ref = "8.5.1"
+license = "BSD-3-Clause"
+language = "python"
+test_runner = "pytest"
+title = "Spinner Terminal UI Helper Context Manager"
+
+[verifier]
+timeout_sec = 600.0
+environment_mode = "shared"
+collect = []
+
+[verifier.env]
+
+[agent]
+timeout_sec = 1800.0
+
+[environment]
+network_mode = "public"
+build_timeout_sec = 900.0
+os = "linux"
+mcp_servers = []
+
+[environment.env]
+
+[solution.env]

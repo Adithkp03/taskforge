@@ -1,0 +1,11 @@
+[
+ "tests/test_tf_exc_chain_metadata.py::test_bad_parameter_init_params",
+ "tests/test_tf_exc_chain_metadata.py::test_cli_runner_with_cause",
+ "tests/test_tf_exc_chain_metadata.py::test_click_exception_cause",
+ "tests/test_tf_exc_chain_metadata.py::test_click_exception_metadata",
+ "tests/test_tf_exc_chain_metadata.py::test_click_exception_show_with_cause",
+ "tests/test_tf_exc_chain_metadata.py::test_exception_empty_metadata_and_cause",
+ "tests/test_tf_exc_chain_metadata.py::test_file_error_init_params",
+ "tests/test_tf_exc_chain_metadata.py::test_metadata_formatting_custom_messages",
+ "tests/test_tf_exc_chain_metadata.py::test_usage_error_init_params"
+]

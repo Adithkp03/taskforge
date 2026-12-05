@@ -1,0 +1,99 @@
+{
+ "id": "click-feat-01-strict-option",
+ "title": "Strict Type Option Decorator with Fallback and Default Coercion Reporting",
+ "slug": "strict_option",
+ "summary": "Adds a `strict_option` decorator that enforces type parsing strictly and raises a custom BadParameter error with context or falls back/reports diagnostics on conversion failure.",
+ "spec": {
+  "title": "Strict Type Option Decorator with Fallback and Default Coercion Reporting",
+  "slug": "strict_option",
+  "summary": "Adds a `strict_option` decorator that enforces type parsing strictly and raises a custom BadParameter error with context or falls back/reports diagnostics on conversion failure.",
+  "behaviours": [
+   "When `strict_option` receives a value that cannot be coerced by the specified type, it raises `BadParameter` with a detailed error message including the expected type and parameter name.",
+   "If a `fallback` callable or default value is provided to `strict_option`, it catches conversion errors, invokes the fallback function (or returns the default), and logs or exposes the failure if requested.",
+   "Supports all standard `option` parameters such as `help`, `metavar`, and `required`, maintaining standard click option semantics.",
+   "When used with flag options or boolean types, `strict_option` accurately validates true/false string representations or raises type-specific `BadParameter` errors.",
+   "Works seamlessly when applied multiple times or combined with standard `@option` and `@argument` decorators."
+  ],
+  "api": [
+   "def strict_option(*param_decls: str, fallback: t.Callable[[str], t.Any] | t.Any | None = None, **kwargs: t.Any) -> t.Callable[[FC], FC]"
+  ],
+  "files": [
+   "src/click/decorators.py"
+  ]
+ },
+ "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+ "f2p": 7,
+ "p2p": 2434,
+ "new_names": [
+  "strict_option"
+ ],
+ "added_lines": 49,
+ "mutation": {
+  "tried": 11,
+  "killed": 7,
+  "survived": 4,
+  "invalid": 0,
+  "kill_ratio": 0.636,
+  "detail": [
+   [
+    "src/click/decorators.py",
+    "return_none@L425",
+    "killed"
+   ],
+   [
+    "src/click/decorators.py",
+    "return_none@L406",
+    "killed"
+   ],
+   [
+    "src/click/decorators.py",
+    "negate_if@L408",
+    "killed"
+   ],
+   [
+    "src/click/decorators.py",
+    "compare@L408",
+    "killed"
+   ],
+   [
+    "src/click/decorators.py",
+    "negate_if@L409",
+    "killed"
+   ],
+   [
+    "src/click/decorators.py",
+    "return_none@L414",
+    "killed"
+   ],
+   [
+    "src/click/decorators.py",
+    "boolop@L417",
+    "survived"
+   ],
+   [
+    "src/click/decorators.py",
+    "boolop@L416",
+    "survived"
+   ],
+   [
+    "src/click/decorators.py",
+    "return_none@L411",
+    "killed"
+   ],
+   [
+    "src/click/decorators.py",
+    "return_none@L413",
+    "survived"
+   ],
+   [
+    "src/click/decorators.py",
+    "const@L416",
+    "survived"
+   ]
+  ]
+ },
+ "full_suite": {
+  "passed": 2466,
+  "regressions": 0
+ }
+}

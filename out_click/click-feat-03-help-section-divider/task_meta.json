@@ -1,0 +1,112 @@
+{
+ "id": "click-feat-03-help-section-divider",
+ "title": "Customizable Help Formatter Section Divider Support",
+ "slug": "help_section_divider",
+ "summary": "Adds support for configurable section dividers and separator lines in HelpFormatter to enhance CLI help output customizability.",
+ "spec": {
+  "title": "Customizable Help Formatter Section Divider Support",
+  "slug": "help_section_divider",
+  "summary": "Adds support for configurable section dividers and separator lines in HelpFormatter to enhance CLI help output customizability.",
+  "behaviours": [
+   "HelpFormatter accepts an optional `section_divider` string or callable in its constructor or supports a `write_divider()` method that renders a horizontal rule or custom separator line at the current indentation level.",
+   "Calling `write_divider()` with no arguments outputs a standard line of dashes spanning the terminal width or current text width clamped appropriately.",
+   "Using the `section()` context manager or a dedicated formatter method can optionally auto-insert dividers between help sections based on formatter settings.",
+   "Custom dividers correctly respect ANSI-stripped width calculations and current block indentation without overflowing the formatting width boundary."
+  ],
+  "api": [
+   "HelpFormatter.__init__(self, indent_increment: int = 2, width: int | None = None, max_width: int | None = None, section_divider: str | None = None)",
+   "HelpFormatter.write_divider(self, char: str = \"-\", length: int | None = None) -> None"
+  ],
+  "files": [
+   "src/click/formatting.py"
+  ]
+ },
+ "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+ "f2p": 10,
+ "p2p": 2434,
+ "new_names": [],
+ "added_lines": 34,
+ "mutation": {
+  "tried": 14,
+  "killed": 13,
+  "survived": 1,
+  "invalid": 0,
+  "kill_ratio": 0.929,
+  "detail": [
+   [
+    "src/click/formatting.py",
+    "negate_if@L212",
+    "killed"
+   ],
+   [
+    "src/click/formatting.py",
+    "negate_if@L229",
+    "killed"
+   ],
+   [
+    "src/click/formatting.py",
+    "negate_if@L312",
+    "killed"
+   ],
+   [
+    "src/click/formatting.py",
+    "compare@L212",
+    "killed"
+   ],
+   [
+    "src/click/formatting.py",
+    "negate_if@L213",
+    "killed"
+   ],
+   [
+    "src/click/formatting.py",
+    "compare@L229",
+    "killed"
+   ],
+   [
+    "src/click/formatting.py",
+    "arith@L233",
+    "killed"
+   ],
+   [
+    "src/click/formatting.py",
+    "boolop@L312",
+    "killed"
+   ],
+   [
+    "src/click/formatting.py",
+    "negate_if@L215",
+    "killed"
+   ],
+   [
+    "src/click/formatting.py",
+    "arith@L228",
+    "killed"
+   ],
+   [
+    "src/click/formatting.py",
+    "const@L228",
+    "killed"
+   ],
+   [
+    "src/click/formatting.py",
+    "compare@L312",
+    "killed"
+   ],
+   [
+    "src/click/formatting.py",
+    "compare@L215",
+    "killed"
+   ],
+   [
+    "src/click/formatting.py",
+    "arith@L218",
+    "survived"
+   ]
+  ]
+ },
+ "full_suite": {
+  "passed": 2469,
+  "regressions": 0
+ }
+}

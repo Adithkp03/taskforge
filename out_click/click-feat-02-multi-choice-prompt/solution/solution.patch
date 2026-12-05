@@ -1,0 +1,171 @@
+diff --git a/src/click/__init__.py b/src/click/__init__.py
+index a34ab02..86f17d6 100644
+--- a/src/click/__init__.py
++++ b/src/click/__init__.py
+@@ -50,6 +50,7 @@ from .termui import launch as launch
+ from .termui import pause as pause
+ from .termui import progressbar as progressbar
+ from .termui import prompt as prompt
++from .termui import prompt_choices as prompt_choices
+ from .termui import secho as secho
+ from .termui import style as style
+ from .termui import unstyle as unstyle
+diff --git a/src/click/termui.py b/src/click/termui.py
+index 8fe0085..e3cd305 100644
+--- a/src/click/termui.py
++++ b/src/click/termui.py
+@@ -165,6 +165,154 @@ def prompt(
+ ) -> V: ...
+ 
+ 
++def prompt_choices(
++    text: str,
++    choices: cabc.Sequence[V],
++    default: V | cabc.Sequence[V] | None = None,
++    multi: bool = False,
++    item_show_func: t.Callable[[V], str] | None = None,
++    prompt_suffix: str = ": ",
++    show_default: bool = True,
++    err: bool = False,
++) -> V | tuple[V, ...]:
++    """Interactive multiple-choice selection prompt helper allowing users to
++    select one or more items from a list with arrow navigation or typed numbers.
++
++    :param text: the text to show for the prompt.
++    :param choices: a sequence of available choice values.
++    :param default: the default choice value or sequence of values.
++    :param multi: whether multiple items can be selected.
++    :param item_show_func: a callable to format individual choice items.
++    :param prompt_suffix: suffix to append to the prompt.
++    :param show_default: whether to show default choices in the prompt.
++    :param err: whether to write to stderr instead of stdout.
++    """
++    stream = sys.stderr if err else sys.stdout
++    if not choices:
++        raise UsageError(_("No choices available."))
++
++    # Normalize choices to a list
++    choice_list = list(choices)
++
++    # Fallback to numbered text menu if not a TTY or if raw terminal interaction is unavailable
++    if not isatty(stream) or not isatty(sys.stdin):
++        # Plain numbered text menu fallback
++        echo(text, err=err)
++        for idx, choice in enumerate(choice_list, 1):
++            disp = item_show_func(choice) if item_show_func else str(choice)
++            echo(f"  {idx}: {disp}", err=err)
++
++        default_indices: list[int] = []
++        if default is not None:
++            defs = default if isinstance(default, (list, tuple)) else [default]
++            for d in defs:
++                if d in choice_list:
++                    default_indices.append(choice_list.index(d) + 1)
++
++        default_str = ", ".join(map(str, default_indices)) if default_indices else None
++
++        while True:
++            val = prompt(
++                _("Enter choice"),
++                default=default_str,
++                prompt_suffix=prompt_suffix,
++                show_default=show_default,
++                err=err,
++            )
++            if multi:
++                parts = [p.strip() for p in val.replace(",", " ").split() if p.strip()]
++                selected_vals = []
++                try:
++                    for p in parts:
++                        idx = int(p)
++                        if not (1 <= idx <= len(choice_list)):
++                            raise ValueError
++                        selected_vals.append(choice_list[idx - 1])
++                    return tuple(selected_vals)
++                except ValueError:
++                    echo(_("Error: invalid choice"), err=err)
++                    continue
++            else:
++                try:
++                    idx = int(val)
++                    if not (1 <= idx <= len(choice_list)):
++                        raise ValueError
++                    return choice_list[idx - 1]
++                except ValueError:
++                    echo(_("Error: invalid choice"), err=err)
++                    continue
++
++    # TTY interactive selection
++    selected = set()
++    if default is not None:
++        if multi:
++            if isinstance(default, (list, tuple)):
++                for d in default:
++                    if d in choice_list:
++                        selected.add(choice_list.index(d))
++            elif default in choice_list:
++                selected.add(choice_list.index(default))
++        else:
++            if default in choice_list:
++                selected.add(choice_list.index(default))
++    elif not multi:
++        selected.add(0)
++
++    current_index = 0
++
++    def render() -> None:
++        echo(text, err=err)
++        for idx, choice in enumerate(choice_list):
++            is_curr = idx == current_index
++            is_checked = idx in selected
++            prefix = ">" if is_curr else " "
++            check = "[x]" if is_checked else "[ ]"
++            disp = item_show_func(choice) if item_show_func else str(choice)
++            if multi:
++                echo(f"{prefix} {check} {disp}", err=err)
++            else:
++                marker = "*" if is_checked else " "
++                echo(f"{prefix} ({marker}) {disp}", err=err)
++
++    while True:
++        render()
++        try:
++            char = getchar(echo=False)
++        except (KeyboardInterrupt, EOFError):
++            raise Abort() from None
++
++        # Clear rendered lines for refresh (move cursor up len(choice_list) + 1)
++        lines_to_clear = len(choice_list) + 1
++        echo(f"\033[{lines_to_clear}A\033[J", nl=False, err=err)
++
++        if char == '\x1b':
++            # Arrow key sequence
++            seq = getchar(echo=False)
++            if seq == '[':
++                direction = getchar(echo=False)
++                if direction == 'A':  # Up
++                    current_index = (current_index - 1) % len(choice_list)
++                elif direction == 'B':  # Down
++                    current_index = (current_index + 1) % len(choice_list)
++        elif char in ('\r', '\n'):
++            if multi:
++                # Clear final output before returning
++                render()
++                echo(err=err)
++                return tuple(choice_list[i] for i in sorted(selected))
++            else:
++                selected.clear()
++                selected.add(current_index)
++                render()
++                echo(err=err)
++                return choice_list[current_index]
++        elif char == ' ' and multi:
++            if current_index in selected:
++                selected.remove(current_index)
++            else:
++                selected.add(current_index)
++
++
+ def prompt(
+     text: str,
+     default: V | str | None = None,

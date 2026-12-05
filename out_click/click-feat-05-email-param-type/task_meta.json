@@ -1,0 +1,92 @@
+{
+ "id": "click-feat-05-email-param-type",
+ "title": "Email Parameter Type for Validation",
+ "slug": "email_param_type",
+ "summary": "Adds an Email parameter type that validates and normalizes email addresses according to format and domain rules.",
+ "spec": {
+  "title": "Email Parameter Type for Validation",
+  "slug": "email_param_type",
+  "summary": "Adds an Email parameter type that validates and normalizes email addresses according to format and domain rules.",
+  "behaviours": [
+   "Validates and accepts standard email addresses, returning the normalized lowercased email string by default.",
+   "Raises BadParameter with message containing 'is not a valid email address.' when given a string without an '@' sign or with multiple '@' signs.",
+   "Optionally enforces allowed domains via the allowed_domains parameter, raising BadParameter if the domain does not match.",
+   "Strips leading/trailing whitespace from the input email before performing validation and conversion.",
+   "Provides shell completion or info dict integration consistent with other standard ParamTypes."
+  ],
+  "api": [
+   "class EmailInfoDict(ParamTypeInfoDict): allowed_domains: tuple[str, ...] | None",
+   "class Email(ParamType[str]): def __init__(self, allowed_domains: cabc.Iterable[str] | None = None, normalize_domain: bool = True) -> None",
+   "EMAIL: t.Final[Email]"
+  ],
+  "files": [
+   "src/click/types.py"
+  ]
+ },
+ "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+ "f2p": 13,
+ "p2p": 2434,
+ "new_names": [
+  "Email",
+  "EmailInfoDict"
+ ],
+ "added_lines": 88,
+ "mutation": {
+  "tried": 9,
+  "killed": 9,
+  "survived": 0,
+  "invalid": 0,
+  "kill_ratio": 1.0,
+  "detail": [
+   [
+    "src/click/types.py",
+    "return_none@L1460",
+    "killed"
+   ],
+   [
+    "src/click/types.py",
+    "negate_if@L1473",
+    "killed"
+   ],
+   [
+    "src/click/types.py",
+    "negate_if@L1489",
+    "killed"
+   ],
+   [
+    "src/click/types.py",
+    "return_none@L1509",
+    "killed"
+   ],
+   [
+    "src/click/types.py",
+    "bool@L1452",
+    "killed"
+   ],
+   [
+    "src/click/types.py",
+    "boolop@L1482",
+    "killed"
+   ],
+   [
+    "src/click/types.py",
+    "negate_if@L1502",
+    "killed"
+   ],
+   [
+    "src/click/types.py",
+    "compare@L1473",
+    "killed"
+   ],
+   [
+    "src/click/types.py",
+    "compare@L1502",
+    "killed"
+   ]
+  ]
+ },
+ "full_suite": {
+  "passed": 2472,
+  "regressions": 0
+ }
+}

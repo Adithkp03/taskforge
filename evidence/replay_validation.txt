@@ -1,0 +1,7 @@
+task                                     nop      oracle  
+click-feat-01-strict-option              0.0      1.0      OK
+click-feat-02-multi-choice-prompt        0.0      1.0      OK
+click-feat-03-help-section-divider       0.0      1.0      OK
+click-feat-04-exc-chain-metadata         0.0      1.0      OK
+click-feat-05-email-param-type           0.0      1.0      OK
+click-feat-06-terminal-spinner           0.0      1.0      OK
