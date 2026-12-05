@@ -1,0 +1,25 @@
+{
+ "scene_starts_sec": [
+  0.0,
+  18.0,
+  38.6,
+  62.7,
+  83.3,
+  95.3,
+  118.9,
+  136.0,
+  154.4
+ ],
+ "total_sec": 177.6,
+ "narration": [
+  "FeatureForge is a coding task factory by team Vanquishers. It turns a pinned open source repo, pallets slash click at one real commit, into Harbor format new feature tasks, and only keeps a task if deterministic gates pass.",
+  "The pipeline has six stages. The model proposes a feature and writes a reference patch with hidden tests. Everything after that is checked by code, not by the model: oracle run, flaky check, no-op run, novelty check, mutation check and an instruction leak check.",
+  "Here is a real run. The baseline is checked first. Watch the rejects: one task is dropped because the instruction copied implementation code, other attempts fail because edits do not apply, tests are not collected, or the oracle fails its own tests. The third spec finally passes every gate and is accepted.",
+  "Every accepted task is a Harbor package: instruction, task dot toml with the forty character base commit, a Dockerfile that checks out and asserts that commit, a solve script for the oracle, and hidden tests with fail to pass and pass to pass lists.",
+  "The instruction is the only thing the agent sees. It states exact names, signatures and error messages, but no implementation code.",
+  "Validation. For each task, the same test script runs on a fresh checkout of the base commit twice: once with nothing applied, which must score zero, and once with the reference solution applied, which must score one. All eight tasks do. Judges can run the same contract with Harbor in Docker.",
+  "Harbor lint on version zero point twenty five reports no errors. The only message on each task is a warning that the verifier shares the agent sandbox, which is how the hidden tests are copied in.",
+  "The funnel shows why the gates matter: fifteen specs and eighty nine attempts produced eight accepted tasks. A blind solver, given only the instruction, scores from zero to one across the tasks, so the set spans easy to hard.",
+  "Limits, stated plainly. We did not run Docker in our build environment, so the numbers come from the local replay; instructions were checked by code but not reviewed by a human; and the model is the Gemini free tier. Code, tasks, scripts and the technical document are in the repository."
+ ]
+}
