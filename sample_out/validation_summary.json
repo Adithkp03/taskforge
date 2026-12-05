@@ -1,6 +1,6 @@
 {
- "pending": 0,
- "accepted": 61,
- "rejected": 1,
- "total": 62
+ "pending": 61,
+ "accepted": 1,
+ "rejected": 0,
+ "total": 1
 }
