@@ -1,0 +1,61 @@
+{
+  "answer_key": {
+    "edits": [
+      "constant_off_by_one@L104: '128' -> '129'",
+      "compare_flip@L101: 'is' -> 'is not'"
+    ]
+  },
+  "covering": [
+    "tests/test_func.py::TTLDecoratorTest::test_decorator",
+    "tests/test_func.py::TTLDecoratorTest::test_decorator_clear",
+    "tests/test_func.py::TTLDecoratorTest::test_decorator_lock",
+    "tests/test_func.py::TTLDecoratorTest::test_decorator_method",
+    "tests/test_func.py::TTLDecoratorTest::test_decorator_needs_rlock",
+    "tests/test_func.py::TTLDecoratorTest::test_decorator_nocache",
+    "tests/test_func.py::TTLDecoratorTest::test_decorator_typed",
+    "tests/test_func.py::TTLDecoratorTest::test_decorator_unbound",
+    "tests/test_func.py::TTLDecoratorTest::test_decorator_user_function",
+    "tests/test_func.py::TTLDecoratorTest::test_stacked_decorators",
+    "tests/test_func.py::TTLDecoratorTest::test_ttl_datetime",
+    "tests/test_func.py::TTLDecoratorTest::test_ttl_expire",
+    "tests/test_func.py::TTLDecoratorTest::test_ttl_expire_unbound"
+  ],
+  "difficulty": "medium",
+  "f2p_seed": [
+    "tests/test_func.py::TTLDecoratorTest::test_decorator",
+    "tests/test_func.py::TTLDecoratorTest::test_decorator_clear",
+    "tests/test_func.py::TTLDecoratorTest::test_decorator_method",
+    "tests/test_func.py::TTLDecoratorTest::test_decorator_nocache",
+    "tests/test_func.py::TTLDecoratorTest::test_decorator_typed",
+    "tests/test_func.py::TTLDecoratorTest::test_decorator_unbound",
+    "tests/test_func.py::TTLDecoratorTest::test_decorator_user_function",
+    "tests/test_func.py::TTLDecoratorTest::test_stacked_decorators",
+    "tests/test_func.py::TTLDecoratorTest::test_ttl_datetime",
+    "tests/test_func.py::TTLDecoratorTest::test_ttl_expire",
+    "tests/test_func.py::TTLDecoratorTest::test_ttl_expire_unbound"
+  ],
+  "file": "src/cachetools/func.py",
+  "files": [
+    "src/cachetools/func.py"
+  ],
+  "has_hidden_tests": false,
+  "id": "tf-cachetools-bug-b09f09b2",
+  "k": 2,
+  "metrics": {
+    "body_statements": 5,
+    "complexity": 3,
+    "covering_tests": 13,
+    "f2p_covering": 11,
+    "generated_cases": 0,
+    "mutations": 2
+  },
+  "operators": [
+    "compare_flip",
+    "constant_off_by_one"
+  ],
+  "repo": "cachetools",
+  "seed": 42,
+  "symbol": "ttl_cache",
+  "type": "bugfix",
+  "version": "7.3.6"
+}

@@ -1,0 +1,37 @@
+{
+  "answer_key": {
+    "edits": [
+      "constant_off_by_one@L136: '2' -> '1'"
+    ]
+  },
+  "covering": [
+    "toolz/tests/test_itertoolz.py::test_merge_sorted"
+  ],
+  "difficulty": "easy",
+  "f2p_seed": [
+    "toolz/tests/test_itertoolz.py::test_merge_sorted"
+  ],
+  "file": "toolz/itertoolz.py",
+  "files": [
+    "toolz/itertoolz.py"
+  ],
+  "has_hidden_tests": false,
+  "id": "tf-toolz-bug-3674fc50",
+  "k": 1,
+  "metrics": {
+    "body_statements": 28,
+    "complexity": 8,
+    "covering_tests": 1,
+    "f2p_covering": 1,
+    "generated_cases": 0,
+    "mutations": 1
+  },
+  "operators": [
+    "constant_off_by_one"
+  ],
+  "repo": "toolz",
+  "seed": 42,
+  "symbol": "_merge_sorted_binary",
+  "type": "bugfix",
+  "version": "1.2.0"
+}

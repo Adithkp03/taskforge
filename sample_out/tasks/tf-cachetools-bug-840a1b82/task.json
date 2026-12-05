@@ -1,0 +1,55 @@
+{
+  "answer_key": {
+    "edits": [
+      "constant_off_by_one@L90: '1' -> '2'",
+      "constant_off_by_one@L121: '0' -> '1'"
+    ]
+  },
+  "covering": [
+    "tests/test_cachedmethod.py::CacheMethodTest::test_cond_nospace",
+    "tests/test_cachedmethod.py::CacheMethodTest::test_cond_pending_keyword",
+    "tests/test_cachedmethod.py::CacheMethodTest::test_decorator_attributes",
+    "tests/test_cachedmethod.py::CacheMethodTest::test_decorator_cond_info",
+    "tests/test_cachedmethod.py::CacheMethodTest::test_decorator_lock_cond_info",
+    "tests/test_cachedmethod.py::CacheMethodTest::test_decorator_pickle_info",
+    "tests/test_cachedmethod.py::DictMethodTest::test_decorator_attributes",
+    "tests/test_cachedmethod.py::DictMethodTest::test_decorator_cond_info",
+    "tests/test_cachedmethod.py::DictMethodTest::test_decorator_lock_cond_info",
+    "tests/test_cachedmethod.py::DictMethodTest::test_decorator_pickle_info",
+    "tests/test_threading.py::ThreadingTest::test_cachedmethod_cond",
+    "tests/test_threading.py::ThreadingTest::test_cachedmethod_cond_recursion",
+    "tests/test_threading.py::ThreadingTest::test_cachedmethod_cond_recursive_error",
+    "tests/test_threading.py::ThreadingTest::test_cachedmethod_lock_cond",
+    "tests/test_threading.py::ThreadingTest::test_cachedmethod_unrelated_lock_cond"
+  ],
+  "difficulty": "medium",
+  "f2p_seed": [
+    "tests/test_cachedmethod.py::CacheMethodTest::test_decorator_cond_info",
+    "tests/test_cachedmethod.py::CacheMethodTest::test_decorator_lock_cond_info",
+    "tests/test_cachedmethod.py::DictMethodTest::test_decorator_cond_info",
+    "tests/test_cachedmethod.py::DictMethodTest::test_decorator_lock_cond_info"
+  ],
+  "file": "src/cachetools/_cachedmethod.py",
+  "files": [
+    "src/cachetools/_cachedmethod.py"
+  ],
+  "has_hidden_tests": false,
+  "id": "tf-cachetools-bug-840a1b82",
+  "k": 2,
+  "metrics": {
+    "body_statements": 46,
+    "complexity": 11,
+    "covering_tests": 15,
+    "f2p_covering": 4,
+    "generated_cases": 0,
+    "mutations": 2
+  },
+  "operators": [
+    "constant_off_by_one"
+  ],
+  "repo": "cachetools",
+  "seed": 42,
+  "symbol": "_condition_info",
+  "type": "bugfix",
+  "version": "7.3.6"
+}

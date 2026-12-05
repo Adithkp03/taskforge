@@ -1,0 +1,11 @@
+--- a/src/cachetools/keys.py
++++ b/src/cachetools/keys.py
+@@ -49,7 +49,7 @@
+     """Return a cache key for the specified hashable arguments."""
+ 
+     if kwargs:
+-        return _HashedTuple(args - _kwmark + tuple(sorted(kwargs.items())))
++        return _HashedTuple(args + _kwmark + tuple(sorted(kwargs.items())))
+     else:
+         return _HashedTuple(args)
+ 

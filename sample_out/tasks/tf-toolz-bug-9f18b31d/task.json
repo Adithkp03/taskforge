@@ -1,0 +1,39 @@
+{
+  "answer_key": {
+    "edits": [
+      "condition_negation@L1058: \"not hasattr(random_state, 'random')\" -> \"hasattr(random_state, 'random')\"",
+      "compare_boundary@L1062: '<' -> '<='"
+    ]
+  },
+  "covering": [
+    "toolz/tests/test_itertoolz.py::test_random_sample"
+  ],
+  "difficulty": "medium",
+  "f2p_seed": [
+    "toolz/tests/test_itertoolz.py::test_random_sample"
+  ],
+  "file": "toolz/itertoolz.py",
+  "files": [
+    "toolz/itertoolz.py"
+  ],
+  "has_hidden_tests": false,
+  "id": "tf-toolz-bug-9f18b31d",
+  "k": 2,
+  "metrics": {
+    "body_statements": 4,
+    "complexity": 2,
+    "covering_tests": 1,
+    "f2p_covering": 1,
+    "generated_cases": 0,
+    "mutations": 2
+  },
+  "operators": [
+    "compare_boundary",
+    "condition_negation"
+  ],
+  "repo": "toolz",
+  "seed": 42,
+  "symbol": "random_sample",
+  "type": "bugfix",
+  "version": "1.2.0"
+}

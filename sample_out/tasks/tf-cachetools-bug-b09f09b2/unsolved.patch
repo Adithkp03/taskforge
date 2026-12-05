@@ -1,0 +1,14 @@
+--- a/src/cachetools/func.py
++++ b/src/cachetools/func.py
+@@ -98,9 +98,9 @@
+     algorithm with a per-item time-to-live (TTL) value.
+ 
+     """
+-    if maxsize is None:
++    if maxsize is not None:
+         return _cache(_UnboundTTLCache(ttl, timer), None, typed)
+     elif callable(maxsize):
+-        return _cache(TTLCache(128, ttl, timer), 128, typed)(maxsize)
++        return _cache(TTLCache(128, ttl, timer), 129, typed)(maxsize)
+     else:
+         return _cache(TTLCache(maxsize, ttl, timer), maxsize, typed)

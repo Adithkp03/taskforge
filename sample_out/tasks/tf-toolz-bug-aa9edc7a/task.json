@@ -1,0 +1,39 @@
+{
+  "answer_key": {
+    "edits": [
+      "condition_negation@L143: 'len(L2) == 1' -> 'not (len(L2) == 1)'",
+      "compare_boundary@L155: '<' -> '<='"
+    ]
+  },
+  "covering": [
+    "toolz/tests/test_itertoolz.py::test_merge_sorted"
+  ],
+  "difficulty": "medium",
+  "f2p_seed": [
+    "toolz/tests/test_itertoolz.py::test_merge_sorted"
+  ],
+  "file": "toolz/itertoolz.py",
+  "files": [
+    "toolz/itertoolz.py"
+  ],
+  "has_hidden_tests": false,
+  "id": "tf-toolz-bug-aa9edc7a",
+  "k": 2,
+  "metrics": {
+    "body_statements": 28,
+    "complexity": 8,
+    "covering_tests": 1,
+    "f2p_covering": 1,
+    "generated_cases": 0,
+    "mutations": 2
+  },
+  "operators": [
+    "compare_boundary",
+    "condition_negation"
+  ],
+  "repo": "toolz",
+  "seed": 42,
+  "symbol": "_merge_sorted_binary",
+  "type": "bugfix",
+  "version": "1.2.0"
+}

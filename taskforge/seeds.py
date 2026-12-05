@@ -4,6 +4,7 @@ from __future__ import annotations
 import json
 import os
 import shutil
+import signal
 import subprocess
 import sys
 import tempfile
@@ -95,11 +96,20 @@ class Workspace:
             args += list(self.cfg["tests"])
         res = RunResult()
         try:
-            proc = subprocess.run(args, cwd=self.repo, env=env, capture_output=True, timeout=timeout)
-            res.returncode = proc.returncode
-        except subprocess.TimeoutExpired:
-            res.timed_out = True
-            res.returncode = -9
+            proc = subprocess.Popen(args, cwd=self.repo, env=env, stdout=subprocess.DEVNULL,
+                                    stderr=subprocess.DEVNULL, start_new_session=True)
+            try:
+                res.returncode = proc.wait(timeout=timeout)
+            except subprocess.TimeoutExpired:
+                try:
+                    os.killpg(proc.pid, signal.SIGKILL)  # kill the whole group, incl. grandchildren
+                except ProcessLookupError:
+                    pass
+                proc.wait()
+                res.timed_out = True
+                res.returncode = -9
+        except OSError:
+            res.returncode = -1
         if out.exists():
             data = json.loads(out.read_text())
             res.outcomes = {k: tuple(v) for k, v in data["outcomes"].items()}

@@ -1,0 +1,66 @@
+--- a/src/cachetools/_cached.py
++++ b/src/cachetools/_cached.py
+@@ -18,7 +18,62 @@
+ 
+ 
+ def _condition_info(func, cache, key, lock, cond, info):
+-    raise NotImplementedError('TODO: implement _condition_info')
++    from threading import get_ident
++
++    hits = misses = 0
++    pending = {}  # maps keys to the calling thread
++
++    def wrapper(*args, **kwargs):
++        nonlocal hits, misses
++        k = key(*args, **kwargs)
++        with lock:
++            # apparently significantly faster than cond.wait_for(...)
++            while k in pending:
++                if pending[k] == get_ident():
++                    # A recursive call would wait for its own pending
++                    # call forever, so it calls the function again.
++                    misses += 1
++                    recursive = True
++                    break
++                cond.wait()
++            else:
++                try:
++                    result = cache[k]
++                    hits += 1
++                    return result
++                except KeyError:
++                    pending[k] = get_ident()
++                    misses += 1
++                    recursive = False
++        if recursive:
++            return func(*args, **kwargs)
++        try:
++            v = func(*args, **kwargs)
++            with lock:
++                try:
++                    cache[k] = v
++                except ValueError:
++                    pass  # value too large
++                return v
++        finally:
++            with lock:
++                del pending[k]
++                cond.notify_all()
++
++    def cache_clear():
++        nonlocal hits, misses
++        with lock:
++            cache.clear()
++            hits = misses = 0
++
++    def cache_info():
++        with lock:
++            return info(hits, misses)
++
++    functools.update_wrapper(wrapper, func)
++    wrapper.cache_clear = cache_clear
++    wrapper.cache_info = cache_info
++    return wrapper
+ 
+ 
+ def _locked_info(func, cache, key, lock, info):

@@ -1,0 +1,43 @@
+{
+  "answer_key": {
+    "edits": [
+      "condition_negation@L1058: \"not hasattr(random_state, 'random')\" -> \"hasattr(random_state, 'random')\"",
+      "compare_boundary@L1062: '<' -> '<='",
+      "compare_flip@L304: 'in' -> 'not in'"
+    ]
+  },
+  "covering": [
+    "toolz/tests/test_itertoolz.py::test_isdistinct",
+    "toolz/tests/test_itertoolz.py::test_random_sample"
+  ],
+  "difficulty": "hard",
+  "f2p_seed": [
+    "toolz/tests/test_itertoolz.py::test_isdistinct",
+    "toolz/tests/test_itertoolz.py::test_random_sample"
+  ],
+  "file": "toolz/itertoolz.py",
+  "files": [
+    "toolz/itertoolz.py"
+  ],
+  "has_hidden_tests": false,
+  "id": "tf-toolz-bug-a4d78d83",
+  "k": 3,
+  "metrics": {
+    "body_statements": 4,
+    "complexity": 2,
+    "covering_tests": 2,
+    "f2p_covering": 2,
+    "generated_cases": 0,
+    "mutations": 3
+  },
+  "operators": [
+    "compare_boundary",
+    "compare_flip",
+    "condition_negation"
+  ],
+  "repo": "toolz",
+  "seed": 42,
+  "symbol": "random_sample+isdistinct",
+  "type": "bugfix",
+  "version": "1.2.0"
+}

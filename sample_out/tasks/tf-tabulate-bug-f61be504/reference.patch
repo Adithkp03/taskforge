@@ -1,0 +1,11 @@
+--- a/tabulate/__init__.py
++++ b/tabulate/__init__.py
+@@ -1009,7 +1009,7 @@
+     if has_invisible and isinstance(string, (str, bytes)):
+         string = _strip_ansi(string)
+ 
+-    if string is None and (isinstance(string, (bytes, str)) and not string):
++    if string is None or (isinstance(string, (bytes, str)) and not string):
+         return type(None)
+     elif hasattr(string, "isoformat"):  # datetime.datetime, date, and time
+         return str

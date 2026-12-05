@@ -1,0 +1,43 @@
+{
+  "answer_key": {
+    "edits": [
+      "constant_off_by_one@L140: '0' -> '1'"
+    ]
+  },
+  "covering": [
+    "tests/test_cached.py::CacheWrapperTest::test_decorator_info",
+    "tests/test_cached.py::CacheWrapperTest::test_decorator_method",
+    "tests/test_cached.py::CacheWrapperTest::test_stacked_decorators",
+    "tests/test_cached.py::CacheWrapperTest::test_zero_size_cache_decorator_info",
+    "tests/test_cached.py::DictWrapperTest::test_decorator_info"
+  ],
+  "difficulty": "easy",
+  "f2p_seed": [
+    "tests/test_cached.py::CacheWrapperTest::test_decorator_info",
+    "tests/test_cached.py::CacheWrapperTest::test_decorator_method",
+    "tests/test_cached.py::DictWrapperTest::test_decorator_info"
+  ],
+  "file": "src/cachetools/_cached.py",
+  "files": [
+    "src/cachetools/_cached.py"
+  ],
+  "has_hidden_tests": false,
+  "id": "tf-cachetools-bug-3fc62bfb",
+  "k": 1,
+  "metrics": {
+    "body_statements": 24,
+    "complexity": 3,
+    "covering_tests": 5,
+    "f2p_covering": 3,
+    "generated_cases": 0,
+    "mutations": 1
+  },
+  "operators": [
+    "constant_off_by_one"
+  ],
+  "repo": "cachetools",
+  "seed": 42,
+  "symbol": "_unlocked_info",
+  "type": "bugfix",
+  "version": "7.3.6"
+}

@@ -1,0 +1,43 @@
+{
+  "answer_key": {
+    "edits": [
+      "condition_negation@L136: 'predicate(v)' -> 'not predicate(v)'"
+    ]
+  },
+  "covering": [
+    "toolz/tests/test_curried.py::test_curried_namespace",
+    "toolz/tests/test_dicttoolz.py::TestCustomMapping::test_valfilter",
+    "toolz/tests/test_dicttoolz.py::TestDefaultDict::test_valfilter",
+    "toolz/tests/test_dicttoolz.py::TestDict::test_valfilter"
+  ],
+  "difficulty": "easy",
+  "f2p_seed": [
+    "toolz/tests/test_curried.py::test_curried_namespace",
+    "toolz/tests/test_dicttoolz.py::TestCustomMapping::test_valfilter",
+    "toolz/tests/test_dicttoolz.py::TestDefaultDict::test_valfilter",
+    "toolz/tests/test_dicttoolz.py::TestDict::test_valfilter"
+  ],
+  "file": "toolz/dicttoolz.py",
+  "files": [
+    "toolz/dicttoolz.py"
+  ],
+  "has_hidden_tests": false,
+  "id": "tf-toolz-bug-b90953cd",
+  "k": 1,
+  "metrics": {
+    "body_statements": 5,
+    "complexity": 3,
+    "covering_tests": 4,
+    "f2p_covering": 4,
+    "generated_cases": 0,
+    "mutations": 1
+  },
+  "operators": [
+    "condition_negation"
+  ],
+  "repo": "toolz",
+  "seed": 42,
+  "symbol": "valfilter",
+  "type": "bugfix",
+  "version": "1.2.0"
+}

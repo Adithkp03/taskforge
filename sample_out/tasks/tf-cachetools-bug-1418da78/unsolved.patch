@@ -1,0 +1,11 @@
+--- a/src/cachetools/_cachedmethod.py
++++ b/src/cachetools/_cachedmethod.py
+@@ -99,7 +99,7 @@
+                         except KeyError:
+                             self.__pending[key] = get_ident()
+                             self.__misses += 1
+-                            recursive = False
++                            recursive = True
+                 if recursive:
+                     return method(self._obj, *args, **kwargs)
+                 try:

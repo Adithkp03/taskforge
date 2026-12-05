@@ -1,0 +1,37 @@
+{
+  "answer_key": {
+    "edits": [
+      "body of apply removed"
+    ]
+  },
+  "covering": [
+    "toolz/tests/test_functoolz.py::test_apply"
+  ],
+  "difficulty": "easy",
+  "f2p_seed": [
+    "toolz/tests/test_functoolz.py::test_apply"
+  ],
+  "file": "toolz/functoolz.py",
+  "files": [
+    "toolz/functoolz.py"
+  ],
+  "has_hidden_tests": true,
+  "id": "tf-toolz-imp-0eaa3e59",
+  "k": 0,
+  "metrics": {
+    "body_statements": 4,
+    "complexity": 2,
+    "covering_tests": 1,
+    "f2p_covering": 1,
+    "generated_cases": 5,
+    "has_docstring": true
+  },
+  "operators": [
+    "body_removal"
+  ],
+  "repo": "toolz",
+  "seed": 42,
+  "symbol": "apply",
+  "type": "implement",
+  "version": "1.2.0"
+}

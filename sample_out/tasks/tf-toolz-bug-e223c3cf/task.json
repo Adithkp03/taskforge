@@ -1,0 +1,39 @@
+{
+  "answer_key": {
+    "edits": [
+      "arithmetic_swap@L751: '+' -> '-'",
+      "condition_negation@L735: 'prev[end - 1] is no_pad or prev[end] is not no_pad' -> 'not (prev[end - 1] is no_pad or prev[end] is not no_pad)'"
+    ]
+  },
+  "covering": [
+    "toolz/tests/test_itertoolz.py::test_partition_all"
+  ],
+  "difficulty": "medium",
+  "f2p_seed": [
+    "toolz/tests/test_itertoolz.py::test_partition_all"
+  ],
+  "file": "toolz/itertoolz.py",
+  "files": [
+    "toolz/itertoolz.py"
+  ],
+  "has_hidden_tests": false,
+  "id": "tf-toolz-bug-e223c3cf",
+  "k": 2,
+  "metrics": {
+    "body_statements": 22,
+    "complexity": 9,
+    "covering_tests": 1,
+    "f2p_covering": 1,
+    "generated_cases": 0,
+    "mutations": 2
+  },
+  "operators": [
+    "arithmetic_swap",
+    "condition_negation"
+  ],
+  "repo": "toolz",
+  "seed": 42,
+  "symbol": "partition_all",
+  "type": "bugfix",
+  "version": "1.2.0"
+}

@@ -1,0 +1,34 @@
+--- a/src/cachetools/_cached.py
++++ b/src/cachetools/_cached.py
+@@ -214,7 +214,30 @@
+ 
+ 
+ def _locked(func, cache, key, lock):
+-    raise NotImplementedError('TODO: implement _locked')
++    def wrapper(*args, **kwargs):
++        k = key(*args, **kwargs)
++        with lock:
++            try:
++                return cache[k]
++            except KeyError:
++                pass  # key not found
++        v = func(*args, **kwargs)
++        with lock:
++            try:
++                # In case of a race condition, i.e. if another thread
++                # stored a value for this key while we were calling
++                # func(), prefer the cached value.
++                return cache.setdefault(k, v)
++            except ValueError:
++                return v  # value too large
++
++    def cache_clear():
++        with lock:
++            cache.clear()
++
++    functools.update_wrapper(wrapper, func)
++    wrapper.cache_clear = cache_clear
++    return wrapper
+ 
+ 
+ def _unlocked(func, cache, key):

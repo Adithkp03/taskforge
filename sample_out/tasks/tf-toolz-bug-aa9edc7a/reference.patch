@@ -1,0 +1,20 @@
+--- a/toolz/itertoolz.py
++++ b/toolz/itertoolz.py
+@@ -140,7 +140,7 @@
+     else:
+         seq1 = _merge_sorted_binary(L1)
+     L2 = seqs[mid:]
+-    if not (len(L2) == 1):
++    if len(L2) == 1:
+         seq2 = iter(L2[0])
+     else:
+         seq2 = _merge_sorted_binary(L2)
+@@ -152,7 +152,7 @@
+         return
+ 
+     for val1 in seq1:
+-        if val2 <= val1:
++        if val2 < val1:
+             yield val2
+             for val2 in seq2:
+                 if val2 < val1:

@@ -1,0 +1,11 @@
+--- a/toolz/functoolz.py
++++ b/toolz/functoolz.py
+@@ -958,7 +958,7 @@
+ def num_required_args(func, sigspec=None):
+     sigspec, rv = _check_sigspec(sigspec, func, _sigs._num_required_args,
+                                  func)
+-    if sigspec is None:
++    if sigspec is not None:
+         return rv
+     return sum(1 for p in sigspec.parameters.values()
+                if p.default is p.empty

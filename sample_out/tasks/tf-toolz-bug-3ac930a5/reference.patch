@@ -1,0 +1,11 @@
+--- a/toolz/functoolz.py
++++ b/toolz/functoolz.py
+@@ -990,7 +990,7 @@
+     try:
+         sigspec.bind(*args, **kwargs)
+     except TypeError:
+-        return True
++        return False
+     return True
+ 
+ 

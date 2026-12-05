@@ -1,0 +1,26 @@
+--- a/tabulate/__init__.py
++++ b/tabulate/__init__.py
+@@ -341,22 +341,7 @@
+ 
+ 
+ def _rst_escape_first_column(rows, headers):
+-    def escape_empty(val):
+-        if isinstance(val, (str, bytes)) and not val.strip():
+-            return ".."
+-        else:
+-            return val
+-
+-    new_headers = list(headers)
+-    new_rows = []
+-    if headers:
+-        new_headers[0] = escape_empty(headers[0])
+-    for row in rows:
+-        new_row = list(row)
+-        if new_row:
+-            new_row[0] = escape_empty(row[0])
+-        new_rows.append(new_row)
+-    return new_rows, new_headers
++    raise NotImplementedError('TODO: implement _rst_escape_first_column')
+ 
+ 
+ _table_formats = {

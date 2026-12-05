@@ -1,0 +1,83 @@
+{
+  "answer_key": {
+    "edits": [
+      "condition_negation@L103: 'callable(maxsize)' -> 'not callable(maxsize)'",
+      "constant_off_by_one@L104: '128' -> '129'",
+      "compare_flip@L87: 'is' -> 'is not'"
+    ]
+  },
+  "covering": [
+    "tests/test_func.py::RRDecoratorTest::test_decorator",
+    "tests/test_func.py::RRDecoratorTest::test_decorator_clear",
+    "tests/test_func.py::RRDecoratorTest::test_decorator_lock",
+    "tests/test_func.py::RRDecoratorTest::test_decorator_method",
+    "tests/test_func.py::RRDecoratorTest::test_decorator_needs_rlock",
+    "tests/test_func.py::RRDecoratorTest::test_decorator_nocache",
+    "tests/test_func.py::RRDecoratorTest::test_decorator_typed",
+    "tests/test_func.py::RRDecoratorTest::test_decorator_unbound",
+    "tests/test_func.py::RRDecoratorTest::test_decorator_user_function",
+    "tests/test_func.py::RRDecoratorTest::test_rr_choice",
+    "tests/test_func.py::RRDecoratorTest::test_stacked_decorators",
+    "tests/test_func.py::TTLDecoratorTest::test_decorator",
+    "tests/test_func.py::TTLDecoratorTest::test_decorator_clear",
+    "tests/test_func.py::TTLDecoratorTest::test_decorator_lock",
+    "tests/test_func.py::TTLDecoratorTest::test_decorator_method",
+    "tests/test_func.py::TTLDecoratorTest::test_decorator_needs_rlock",
+    "tests/test_func.py::TTLDecoratorTest::test_decorator_nocache",
+    "tests/test_func.py::TTLDecoratorTest::test_decorator_typed",
+    "tests/test_func.py::TTLDecoratorTest::test_decorator_unbound",
+    "tests/test_func.py::TTLDecoratorTest::test_decorator_user_function",
+    "tests/test_func.py::TTLDecoratorTest::test_stacked_decorators",
+    "tests/test_func.py::TTLDecoratorTest::test_ttl_datetime",
+    "tests/test_func.py::TTLDecoratorTest::test_ttl_expire",
+    "tests/test_func.py::TTLDecoratorTest::test_ttl_expire_unbound"
+  ],
+  "difficulty": "hard",
+  "f2p_seed": [
+    "tests/test_func.py::RRDecoratorTest::test_decorator",
+    "tests/test_func.py::RRDecoratorTest::test_decorator_clear",
+    "tests/test_func.py::RRDecoratorTest::test_decorator_method",
+    "tests/test_func.py::RRDecoratorTest::test_decorator_nocache",
+    "tests/test_func.py::RRDecoratorTest::test_decorator_typed",
+    "tests/test_func.py::RRDecoratorTest::test_decorator_unbound",
+    "tests/test_func.py::RRDecoratorTest::test_decorator_user_function",
+    "tests/test_func.py::RRDecoratorTest::test_rr_choice",
+    "tests/test_func.py::RRDecoratorTest::test_stacked_decorators",
+    "tests/test_func.py::TTLDecoratorTest::test_decorator",
+    "tests/test_func.py::TTLDecoratorTest::test_decorator_clear",
+    "tests/test_func.py::TTLDecoratorTest::test_decorator_lock",
+    "tests/test_func.py::TTLDecoratorTest::test_decorator_method",
+    "tests/test_func.py::TTLDecoratorTest::test_decorator_needs_rlock",
+    "tests/test_func.py::TTLDecoratorTest::test_decorator_nocache",
+    "tests/test_func.py::TTLDecoratorTest::test_decorator_typed",
+    "tests/test_func.py::TTLDecoratorTest::test_decorator_user_function",
+    "tests/test_func.py::TTLDecoratorTest::test_stacked_decorators",
+    "tests/test_func.py::TTLDecoratorTest::test_ttl_datetime",
+    "tests/test_func.py::TTLDecoratorTest::test_ttl_expire"
+  ],
+  "file": "src/cachetools/func.py",
+  "files": [
+    "src/cachetools/func.py"
+  ],
+  "has_hidden_tests": false,
+  "id": "tf-cachetools-bug-baf92c0a",
+  "k": 3,
+  "metrics": {
+    "body_statements": 5,
+    "complexity": 3,
+    "covering_tests": 24,
+    "f2p_covering": 20,
+    "generated_cases": 0,
+    "mutations": 3
+  },
+  "operators": [
+    "compare_flip",
+    "condition_negation",
+    "constant_off_by_one"
+  ],
+  "repo": "cachetools",
+  "seed": 42,
+  "symbol": "ttl_cache+rr_cache",
+  "type": "bugfix",
+  "version": "7.3.6"
+}

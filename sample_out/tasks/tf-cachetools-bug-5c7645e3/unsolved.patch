@@ -1,0 +1,14 @@
+--- a/src/cachetools/_descriptor.py
++++ b/src/cachetools/_descriptor.py
+@@ -112,9 +112,9 @@
+                 f"instance does not support item assignment for "
+                 f"caching {self.__attrname!r}"
+             )
+-        if not self.__deprecated:
++        if self.__deprecated:
+             raise TypeError(msg) from None
+-        _warn_instance_dict(msg, 4)
++        _warn_instance_dict(msg, 5)
+ 
+ 
+ class _Unbound:

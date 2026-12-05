@@ -51,11 +51,12 @@ class SearchRepair(Solver):
         self.budget_runs, self.top = budget_runs, top_functions
 
     def _visible(self, ws, nodeids=None, cov=False):
-        return ws.run(nodeids=nodeids, cov=cov, timeout=20, per_test_timeout=2)
+        return ws.run(nodeids=nodeids, cov=cov, timeout=8, per_test_timeout=2)
 
     def solve(self, ws, task, task_dir, statement):
         if task["type"] != "bugfix":
             return
+        t_end = time.time() + 30  # wall-clock cap per task
         base = self._visible(ws, cov=True)
         failing = base.failed()
         passing = base.passed()
@@ -94,7 +95,7 @@ class SearchRepair(Solver):
                 cur = self._visible(ws, sel)
                 cur_fail = len(cur.failed() & set(sel))
                 for site in find_sites(src, node):
-                    if runs >= self.budget_runs:
+                    if runs >= self.budget_runs or time.time() > t_end:
                         return
                     new = src.apply([site])
                     ws.write(rel, new)

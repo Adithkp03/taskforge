@@ -1,0 +1,41 @@
+{
+  "answer_key": {
+    "edits": [
+      "body of _grid_line_with_colons removed"
+    ]
+  },
+  "covering": [
+    "test/test_output.py::test_colon_grid",
+    "test/test_output.py::test_colon_grid_multiline",
+    "test/test_output.py::test_colon_grid_with_empty_cells"
+  ],
+  "difficulty": "easy",
+  "f2p_seed": [
+    "test/test_output.py::test_colon_grid",
+    "test/test_output.py::test_colon_grid_multiline",
+    "test/test_output.py::test_colon_grid_with_empty_cells"
+  ],
+  "file": "tabulate/__init__.py",
+  "files": [
+    "tabulate/__init__.py"
+  ],
+  "has_hidden_tests": true,
+  "id": "tf-tabulate-imp-29bd999d",
+  "k": 0,
+  "metrics": {
+    "body_statements": 4,
+    "complexity": 3,
+    "covering_tests": 3,
+    "f2p_covering": 3,
+    "generated_cases": 11,
+    "has_docstring": true
+  },
+  "operators": [
+    "body_removal"
+  ],
+  "repo": "tabulate",
+  "seed": 42,
+  "symbol": "_grid_line_with_colons",
+  "type": "implement",
+  "version": "0.10.0"
+}

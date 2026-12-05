@@ -1,0 +1,16 @@
+--- a/src/cachetools/func.py
++++ b/src/cachetools/func.py
+@@ -56,12 +56,7 @@
+     algorithm.
+ 
+     """
+-    if maxsize is None:
+-        return _cache({}, None, typed)
+-    elif callable(maxsize):
+-        return _cache(LFUCache(128), 128, typed)(maxsize)
+-    else:
+-        return _cache(LFUCache(maxsize), maxsize, typed)
++    raise NotImplementedError('TODO: implement lfu_cache')
+ 
+ 
+ def lru_cache(maxsize=128, typed=False):

@@ -1,0 +1,42 @@
+{
+  "answer_key": {
+    "edits": [
+      "condition_negation@L767: \"hasattr(seq, '__len__')\" -> \"not hasattr(seq, '__len__')\"",
+      "constant_off_by_one@L769: '1' -> '0'",
+      "condition_negation@L197: 'key2 < key1' -> 'not (key2 < key1)'"
+    ]
+  },
+  "covering": [
+    "toolz/tests/test_itertoolz.py::test_count",
+    "toolz/tests/test_itertoolz.py::test_merge_sorted"
+  ],
+  "difficulty": "hard",
+  "f2p_seed": [
+    "toolz/tests/test_itertoolz.py::test_count",
+    "toolz/tests/test_itertoolz.py::test_merge_sorted"
+  ],
+  "file": "toolz/itertoolz.py",
+  "files": [
+    "toolz/itertoolz.py"
+  ],
+  "has_hidden_tests": true,
+  "id": "tf-toolz-bug-9c73249a",
+  "k": 3,
+  "metrics": {
+    "body_statements": 3,
+    "complexity": 3,
+    "covering_tests": 2,
+    "f2p_covering": 2,
+    "generated_cases": 11,
+    "mutations": 3
+  },
+  "operators": [
+    "condition_negation",
+    "constant_off_by_one"
+  ],
+  "repo": "toolz",
+  "seed": 42,
+  "symbol": "count+_merge_sorted_binary_key",
+  "type": "bugfix",
+  "version": "1.2.0"
+}

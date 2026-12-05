@@ -1,0 +1,14 @@
+--- a/toolz/functoolz.py
++++ b/toolz/functoolz.py
+@@ -38,10 +38,7 @@
+     >>> tuple(map(apply, [double, inc, double], [10, 500, 8000]))
+     (20, 501, 16000)
+     """
+-    if not func_and_args:
+-        raise TypeError('func argument is required')
+-    func, args = func_and_args[0], func_and_args[1:]
+-    return func(*args, **kwargs)
++    raise NotImplementedError('TODO: implement apply')
+ 
+ 
+ def thread_first(val, *forms):

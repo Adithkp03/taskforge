@@ -1,0 +1,20 @@
+--- a/src/cachetools/_cachedmethod.py
++++ b/src/cachetools/_cachedmethod.py
+@@ -87,7 +87,7 @@
+                             # A recursive call would wait for its own
+                             # pending call forever, so it calls the
+                             # method again.
+-                            self.__misses += 1
++                            self.__misses += 2
+                             recursive = True
+                             break
+                         cond.wait()
+@@ -118,7 +118,7 @@
+             def cache_clear(self):
+                 with self.cache_lock:
+                     self.cache.clear()
+-                    self.__hits = self.__misses = 0
++                    self.__hits = self.__misses = 1
+ 
+             def cache_info(self):
+                 with self.cache_lock:

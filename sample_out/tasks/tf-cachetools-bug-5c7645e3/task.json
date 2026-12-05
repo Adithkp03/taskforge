@@ -1,0 +1,45 @@
+{
+  "answer_key": {
+    "edits": [
+      "condition_negation@L115: 'not self.__deprecated' -> 'self.__deprecated'",
+      "constant_off_by_one@L117: '4' -> '5'"
+    ]
+  },
+  "covering": [
+    "tests/test_cachedmethod.py::CacheMethodTest::test_decorator_immutable_dict",
+    "tests/test_cachedmethod.py::CacheMethodTest::test_decorator_slots",
+    "tests/test_cachedmethod.py::DictMethodTest::test_decorator_immutable_dict",
+    "tests/test_cachedmethod.py::DictMethodTest::test_decorator_slots"
+  ],
+  "difficulty": "medium",
+  "f2p_seed": [
+    "tests/test_cachedmethod.py::CacheMethodTest::test_decorator_immutable_dict",
+    "tests/test_cachedmethod.py::CacheMethodTest::test_decorator_slots",
+    "tests/test_cachedmethod.py::DictMethodTest::test_decorator_immutable_dict",
+    "tests/test_cachedmethod.py::DictMethodTest::test_decorator_slots"
+  ],
+  "file": "src/cachetools/_descriptor.py",
+  "files": [
+    "src/cachetools/_descriptor.py"
+  ],
+  "has_hidden_tests": false,
+  "id": "tf-cachetools-bug-5c7645e3",
+  "k": 2,
+  "metrics": {
+    "body_statements": 6,
+    "complexity": 3,
+    "covering_tests": 4,
+    "f2p_covering": 4,
+    "generated_cases": 0,
+    "mutations": 2
+  },
+  "operators": [
+    "condition_negation",
+    "constant_off_by_one"
+  ],
+  "repo": "cachetools",
+  "seed": 42,
+  "symbol": "_MethodDescriptor.__instance_dict_error",
+  "type": "bugfix",
+  "version": "7.3.6"
+}

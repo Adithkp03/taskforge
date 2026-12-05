@@ -1,0 +1,43 @@
+{
+  "answer_key": {
+    "edits": [
+      "body of valfilter removed"
+    ]
+  },
+  "covering": [
+    "toolz/tests/test_curried.py::test_curried_namespace",
+    "toolz/tests/test_dicttoolz.py::TestCustomMapping::test_valfilter",
+    "toolz/tests/test_dicttoolz.py::TestDefaultDict::test_valfilter",
+    "toolz/tests/test_dicttoolz.py::TestDict::test_valfilter"
+  ],
+  "difficulty": "medium",
+  "f2p_seed": [
+    "toolz/tests/test_curried.py::test_curried_namespace",
+    "toolz/tests/test_dicttoolz.py::TestCustomMapping::test_valfilter",
+    "toolz/tests/test_dicttoolz.py::TestDefaultDict::test_valfilter",
+    "toolz/tests/test_dicttoolz.py::TestDict::test_valfilter"
+  ],
+  "file": "toolz/dicttoolz.py",
+  "files": [
+    "toolz/dicttoolz.py"
+  ],
+  "has_hidden_tests": false,
+  "id": "tf-toolz-imp-871be474",
+  "k": 0,
+  "metrics": {
+    "body_statements": 5,
+    "complexity": 3,
+    "covering_tests": 4,
+    "f2p_covering": 4,
+    "generated_cases": 0,
+    "has_docstring": true
+  },
+  "operators": [
+    "body_removal"
+  ],
+  "repo": "toolz",
+  "seed": 42,
+  "symbol": "valfilter",
+  "type": "implement",
+  "version": "1.2.0"
+}

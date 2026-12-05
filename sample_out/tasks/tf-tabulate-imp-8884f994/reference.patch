@@ -1,0 +1,18 @@
+--- a/tabulate/__init__.py
++++ b/tabulate/__init__.py
+@@ -1129,7 +1129,14 @@
+ 
+     """
+     # optional wide-character support
+-    raise NotImplementedError('TODO: implement _visible_width')
++    if wcwidth is not None and WIDE_CHARS_MODE:
++        len_fn = wcwidth.wcswidth
++    else:
++        len_fn = len
++    if isinstance(s, (str, bytes)):
++        return len_fn(_strip_ansi(s))
++    else:
++        return len_fn(str(s))
+ 
+ 
+ def _is_multiline(s):

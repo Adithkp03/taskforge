@@ -1,0 +1,53 @@
+{
+  "answer_key": {
+    "edits": [
+      "body of groupby removed"
+    ]
+  },
+  "covering": [
+    "toolz/tests/test_itertoolz.py::test_groupby",
+    "toolz/tests/test_itertoolz.py::test_groupby_non_callable",
+    "toolz/tests/test_itertoolz.py::test_join",
+    "toolz/tests/test_itertoolz.py::test_join_double_repeats",
+    "toolz/tests/test_itertoolz.py::test_join_missing_element",
+    "toolz/tests/test_itertoolz.py::test_key_as_getter",
+    "toolz/tests/test_itertoolz.py::test_left_outer_join",
+    "toolz/tests/test_itertoolz.py::test_outer_join",
+    "toolz/tests/test_itertoolz.py::test_right_outer_join"
+  ],
+  "difficulty": "medium",
+  "f2p_seed": [
+    "toolz/tests/test_itertoolz.py::test_groupby",
+    "toolz/tests/test_itertoolz.py::test_groupby_non_callable",
+    "toolz/tests/test_itertoolz.py::test_join",
+    "toolz/tests/test_itertoolz.py::test_join_double_repeats",
+    "toolz/tests/test_itertoolz.py::test_join_missing_element",
+    "toolz/tests/test_itertoolz.py::test_key_as_getter",
+    "toolz/tests/test_itertoolz.py::test_left_outer_join",
+    "toolz/tests/test_itertoolz.py::test_outer_join",
+    "toolz/tests/test_itertoolz.py::test_right_outer_join"
+  ],
+  "file": "toolz/itertoolz.py",
+  "files": [
+    "toolz/itertoolz.py"
+  ],
+  "has_hidden_tests": true,
+  "id": "tf-toolz-imp-a56b6882",
+  "k": 0,
+  "metrics": {
+    "body_statements": 9,
+    "complexity": 4,
+    "covering_tests": 9,
+    "f2p_covering": 9,
+    "generated_cases": 11,
+    "has_docstring": true
+  },
+  "operators": [
+    "body_removal"
+  ],
+  "repo": "toolz",
+  "seed": 42,
+  "symbol": "groupby",
+  "type": "implement",
+  "version": "1.2.0"
+}

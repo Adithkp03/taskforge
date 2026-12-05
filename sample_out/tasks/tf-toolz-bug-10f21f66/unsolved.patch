@@ -1,0 +1,11 @@
+--- a/toolz/itertoolz.py
++++ b/toolz/itertoolz.py
+@@ -93,7 +93,7 @@
+     See Also:
+         countby
+     """
+-    if not callable(key):
++    if callable(key):
+         key = getter(key)
+     d = collections.defaultdict(lambda: [].append)
+     for item in seq:

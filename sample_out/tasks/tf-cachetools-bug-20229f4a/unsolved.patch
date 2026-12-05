@@ -1,0 +1,11 @@
+--- a/src/cachetools/_descriptor.py
++++ b/src/cachetools/_descriptor.py
+@@ -160,7 +160,7 @@
+             except (ValueError, StopIteration):
+                 pass  # no signature, or no parameters at all
+             else:
+-                if param.kind is param.POSITIONAL_OR_KEYWORD:
++                if param.kind is not param.POSITIONAL_OR_KEYWORD:
+                     self.__receiver = param.name
+         try:
+             return kwargs.pop(self.__receiver)

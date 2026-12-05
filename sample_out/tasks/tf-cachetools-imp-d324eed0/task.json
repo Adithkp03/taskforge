@@ -1,0 +1,55 @@
+{
+  "answer_key": {
+    "edits": [
+      "body of lfu_cache removed"
+    ]
+  },
+  "covering": [
+    "tests/test_func.py::LFUDecoratorTest::test_decorator",
+    "tests/test_func.py::LFUDecoratorTest::test_decorator_clear",
+    "tests/test_func.py::LFUDecoratorTest::test_decorator_lock",
+    "tests/test_func.py::LFUDecoratorTest::test_decorator_method",
+    "tests/test_func.py::LFUDecoratorTest::test_decorator_needs_rlock",
+    "tests/test_func.py::LFUDecoratorTest::test_decorator_nocache",
+    "tests/test_func.py::LFUDecoratorTest::test_decorator_typed",
+    "tests/test_func.py::LFUDecoratorTest::test_decorator_unbound",
+    "tests/test_func.py::LFUDecoratorTest::test_decorator_user_function",
+    "tests/test_func.py::LFUDecoratorTest::test_stacked_decorators"
+  ],
+  "difficulty": "medium",
+  "f2p_seed": [
+    "tests/test_func.py::LFUDecoratorTest::test_decorator",
+    "tests/test_func.py::LFUDecoratorTest::test_decorator_clear",
+    "tests/test_func.py::LFUDecoratorTest::test_decorator_lock",
+    "tests/test_func.py::LFUDecoratorTest::test_decorator_method",
+    "tests/test_func.py::LFUDecoratorTest::test_decorator_needs_rlock",
+    "tests/test_func.py::LFUDecoratorTest::test_decorator_nocache",
+    "tests/test_func.py::LFUDecoratorTest::test_decorator_typed",
+    "tests/test_func.py::LFUDecoratorTest::test_decorator_unbound",
+    "tests/test_func.py::LFUDecoratorTest::test_decorator_user_function",
+    "tests/test_func.py::LFUDecoratorTest::test_stacked_decorators"
+  ],
+  "file": "src/cachetools/func.py",
+  "files": [
+    "src/cachetools/func.py"
+  ],
+  "has_hidden_tests": false,
+  "id": "tf-cachetools-imp-d324eed0",
+  "k": 0,
+  "metrics": {
+    "body_statements": 5,
+    "complexity": 3,
+    "covering_tests": 10,
+    "f2p_covering": 10,
+    "generated_cases": 0,
+    "has_docstring": true
+  },
+  "operators": [
+    "body_removal"
+  ],
+  "repo": "cachetools",
+  "seed": 42,
+  "symbol": "lfu_cache",
+  "type": "implement",
+  "version": "7.3.6"
+}

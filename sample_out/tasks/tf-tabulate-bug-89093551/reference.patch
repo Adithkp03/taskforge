@@ -1,0 +1,11 @@
+--- a/tabulate/__init__.py
++++ b/tabulate/__init__.py
+@@ -2628,7 +2628,7 @@
+         return linefmt(colwidths, colaligns)
+     else:
+         begin, fill, sep, end = linefmt
+-        cells = [fill + w for w in colwidths]
++        cells = [fill * w for w in colwidths]
+         return _build_simple_row(cells, (begin, sep, end))
+ 
+ 

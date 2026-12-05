@@ -53,6 +53,10 @@ def evaluate_task(solver, tdir: Path) -> dict:
             "repo": task["repo"], "k": task["k"]}
 
 
+def _save(rfile, solver_name, done, out):
+    rfile.write_text(json.dumps({"solver": solver_name, "partial": True, "results": list(done.values())}, indent=1))
+
+
 def evaluate_all(out: Path, solver_name: str, budget: float | None = None, redo=False) -> dict:
     out = Path(out)
     rdir = out / "results"
@@ -68,6 +72,7 @@ def evaluate_all(out: Path, solver_name: str, budget: float | None = None, redo=
         if deadline and time.time() > deadline:
             break
         done[tdir.name] = evaluate_task(solver, tdir)
+        _save(rfile, solver_name, done, out)
         print(f"[{solver_name}] {tdir.name}: {'RESOLVED' if done[tdir.name]['resolved'] else 'failed'}", flush=True)
     accepted = [d for d in (out / "tasks").iterdir() if (d / "validation.json").exists()
                 and json.loads((d / "validation.json").read_text())["status"] == "accepted"]

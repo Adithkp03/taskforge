@@ -1,0 +1,39 @@
+{
+  "answer_key": {
+    "edits": [
+      "condition_negation@L163: 'param.kind is param.POSITIONAL_OR_KEYWORD' -> 'not (param.kind is param.POSITIONAL_OR_KEYWORD)'",
+      "condition_negation@L154: 'self.__receiver is None' -> 'not (self.__receiver is None)'"
+    ]
+  },
+  "covering": [
+    "tests/test_cachedmethod.py::UnboundMethodTest::test_class_call_keyword_receiver",
+    "tests/test_cachedmethod.py::UnboundMethodTest::test_class_call_without_instance"
+  ],
+  "difficulty": "medium",
+  "f2p_seed": [
+    "tests/test_cachedmethod.py::UnboundMethodTest::test_class_call_keyword_receiver"
+  ],
+  "file": "src/cachetools/_descriptor.py",
+  "files": [
+    "src/cachetools/_descriptor.py"
+  ],
+  "has_hidden_tests": false,
+  "id": "tf-cachetools-bug-b8979feb",
+  "k": 2,
+  "metrics": {
+    "body_statements": 12,
+    "complexity": 5,
+    "covering_tests": 2,
+    "f2p_covering": 1,
+    "generated_cases": 0,
+    "mutations": 2
+  },
+  "operators": [
+    "condition_negation"
+  ],
+  "repo": "cachetools",
+  "seed": 42,
+  "symbol": "_Unbound.__pop_receiver",
+  "type": "bugfix",
+  "version": "7.3.6"
+}

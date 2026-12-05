@@ -1,0 +1,61 @@
+{
+  "answer_key": {
+    "edits": [
+      "body of _unlocked removed"
+    ]
+  },
+  "covering": [
+    "tests/test_cached.py::CacheWrapperTest::test_autospec",
+    "tests/test_cached.py::CacheWrapperTest::test_decorator",
+    "tests/test_cached.py::CacheWrapperTest::test_decorator_attributes",
+    "tests/test_cached.py::CacheWrapperTest::test_decorator_clear",
+    "tests/test_cached.py::CacheWrapperTest::test_decorator_method",
+    "tests/test_cached.py::CacheWrapperTest::test_decorator_typed",
+    "tests/test_cached.py::CacheWrapperTest::test_decorator_wrapped",
+    "tests/test_cached.py::CacheWrapperTest::test_zero_size_cache_decorator",
+    "tests/test_cached.py::DictWrapperTest::test_decorator",
+    "tests/test_cached.py::DictWrapperTest::test_decorator_attributes",
+    "tests/test_cached.py::DictWrapperTest::test_decorator_clear",
+    "tests/test_cached.py::DictWrapperTest::test_decorator_typed",
+    "tests/test_cached.py::DictWrapperTest::test_decorator_wrapped"
+  ],
+  "difficulty": "medium",
+  "f2p_seed": [
+    "tests/test_cached.py::CacheWrapperTest::test_autospec",
+    "tests/test_cached.py::CacheWrapperTest::test_decorator",
+    "tests/test_cached.py::CacheWrapperTest::test_decorator_attributes",
+    "tests/test_cached.py::CacheWrapperTest::test_decorator_clear",
+    "tests/test_cached.py::CacheWrapperTest::test_decorator_method",
+    "tests/test_cached.py::CacheWrapperTest::test_decorator_typed",
+    "tests/test_cached.py::CacheWrapperTest::test_decorator_wrapped",
+    "tests/test_cached.py::CacheWrapperTest::test_zero_size_cache_decorator",
+    "tests/test_cached.py::DictWrapperTest::test_decorator",
+    "tests/test_cached.py::DictWrapperTest::test_decorator_attributes",
+    "tests/test_cached.py::DictWrapperTest::test_decorator_clear",
+    "tests/test_cached.py::DictWrapperTest::test_decorator_typed",
+    "tests/test_cached.py::DictWrapperTest::test_decorator_wrapped"
+  ],
+  "file": "src/cachetools/_cached.py",
+  "files": [
+    "src/cachetools/_cached.py"
+  ],
+  "has_hidden_tests": false,
+  "id": "tf-cachetools-imp-a739ed62",
+  "k": 0,
+  "metrics": {
+    "body_statements": 13,
+    "complexity": 3,
+    "covering_tests": 13,
+    "f2p_covering": 13,
+    "generated_cases": 0,
+    "has_docstring": false
+  },
+  "operators": [
+    "body_removal"
+  ],
+  "repo": "cachetools",
+  "seed": 42,
+  "symbol": "_unlocked",
+  "type": "implement",
+  "version": "7.3.6"
+}

@@ -1,0 +1,11 @@
+--- a/src/cachetools/_descriptor.py
++++ b/src/cachetools/_descriptor.py
+@@ -99,7 +99,7 @@
+         return self.__unbound
+ 
+     def __instance_dict_error(self, obj, error):
+-        if not isinstance(error, AttributeError):
++        if isinstance(error, AttributeError):
+             # not all objects have __dict__ (e.g. class defines slots)
+             msg = (
+                 f"No '__dict__' attribute on {type(obj).__name__!r} "

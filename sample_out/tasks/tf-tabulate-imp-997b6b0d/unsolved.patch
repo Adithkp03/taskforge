@@ -1,0 +1,17 @@
+--- a/tabulate/__init__.py
++++ b/tabulate/__init__.py
+@@ -1214,13 +1214,7 @@
+ 
+ 
+ def _flat_list(nested_list):
+-    ret = []
+-    for item in nested_list:
+-        if isinstance(item, list):
+-            ret.extend(item)
+-        else:
+-            ret.append(item)
+-    return ret
++    raise NotImplementedError('TODO: implement _flat_list')
+ 
+ 
+ def _align_column(

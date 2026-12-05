@@ -1,0 +1,41 @@
+{
+  "answer_key": {
+    "edits": [
+      "condition_negation@L178: 'not colaligns' -> 'colaligns'"
+    ]
+  },
+  "covering": [
+    "test/test_output.py::test_colon_grid",
+    "test/test_output.py::test_colon_grid_multiline",
+    "test/test_output.py::test_colon_grid_with_empty_cells"
+  ],
+  "difficulty": "easy",
+  "f2p_seed": [
+    "test/test_output.py::test_colon_grid",
+    "test/test_output.py::test_colon_grid_multiline",
+    "test/test_output.py::test_colon_grid_with_empty_cells"
+  ],
+  "file": "tabulate/__init__.py",
+  "files": [
+    "tabulate/__init__.py"
+  ],
+  "has_hidden_tests": true,
+  "id": "tf-tabulate-bug-7b4d559e",
+  "k": 1,
+  "metrics": {
+    "body_statements": 4,
+    "complexity": 3,
+    "covering_tests": 3,
+    "f2p_covering": 3,
+    "generated_cases": 11,
+    "mutations": 1
+  },
+  "operators": [
+    "condition_negation"
+  ],
+  "repo": "tabulate",
+  "seed": 42,
+  "symbol": "_grid_line_with_colons",
+  "type": "bugfix",
+  "version": "0.10.0"
+}

@@ -1,0 +1,24 @@
+--- a/src/cachetools/func.py
++++ b/src/cachetools/func.py
+@@ -20,20 +20,7 @@
+ 
+ 
+ def _cache(cache, maxsize, typed):
+-    def decorator(func):
+-        # Like functools.lru_cache, this has to be thread-safe.  Using
+-        # a condition variable also prevents cache stampedes.  Passing
+-        # its lock separately skips the Python-level __enter__() and
+-        # __exit__() methods of Condition on every call.
+-        key = keys.typedkey if typed else keys.hashkey
+-        lock = RLock()
+-        wrapper = cached(
+-            cache=cache, key=key, lock=lock, condition=Condition(lock), info=True
+-        )(func)
+-        wrapper.cache_parameters = lambda: {"maxsize": maxsize, "typed": typed}  # type: ignore
+-        return wrapper
+-
+-    return decorator
++    raise NotImplementedError('TODO: implement _cache')
+ 
+ 
+ def fifo_cache(maxsize=128, typed=False):

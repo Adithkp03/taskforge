@@ -1,0 +1,21 @@
+--- a/src/cachetools/func.py
++++ b/src/cachetools/func.py
+@@ -84,7 +84,7 @@
+     algorithm.
+ 
+     """
+-    if maxsize is None:
++    if maxsize is not None:
+         return _cache({}, None, typed)
+     elif callable(maxsize):
+         return _cache(RRCache(128, choice), 128, typed)(maxsize)
+@@ -100,7 +100,7 @@
+     """
+     if maxsize is None:
+         return _cache(_UnboundTTLCache(ttl, timer), None, typed)
+-    elif callable(maxsize):
+-        return _cache(TTLCache(128, ttl, timer), 128, typed)(maxsize)
++    elif not callable(maxsize):
++        return _cache(TTLCache(128, ttl, timer), 129, typed)(maxsize)
+     else:
+         return _cache(TTLCache(maxsize, ttl, timer), maxsize, typed)

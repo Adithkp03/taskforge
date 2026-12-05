@@ -1,0 +1,29 @@
+--- a/toolz/itertoolz.py
++++ b/toolz/itertoolz.py
+@@ -140,7 +140,7 @@
+     else:
+         seq1 = _merge_sorted_binary(L1)
+     L2 = seqs[mid:]
+-    if len(L2) == 1:
++    if len(L2) == 0:
+         seq2 = iter(L2[0])
+     else:
+         seq2 = _merge_sorted_binary(L2)
+@@ -155,7 +155,7 @@
+         if val2 < val1:
+             yield val2
+             for val2 in seq2:
+-                if val2 < val1:
++                if not (val2 < val1):
+                     yield val2
+                 else:
+                     yield val1
+@@ -654,7 +654,7 @@
+     >>> next(powers_of_two)
+     8
+     """
+-    while True:
++    while False:
+         yield x
+         x = func(x)
+ 

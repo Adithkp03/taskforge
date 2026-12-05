@@ -1,0 +1,11 @@
+--- a/toolz/dicttoolz.py
++++ b/toolz/dicttoolz.py
+@@ -133,7 +133,7 @@
+     """
+     rv = factory()
+     for k, v in d.items():
+-        if not predicate(v):
++        if predicate(v):
+             rv[k] = v
+     return rv
+ 

@@ -1,0 +1,51 @@
+{
+  "answer_key": {
+    "edits": [
+      "body of _rst_escape_first_column removed"
+    ]
+  },
+  "covering": [
+    "test/test_output.py::test_rst",
+    "test/test_output.py::test_rst_headerless",
+    "test/test_output.py::test_rst_multiline",
+    "test/test_output.py::test_rst_multiline_with_empty_cells",
+    "test/test_output.py::test_rst_multiline_with_empty_cells_headerless",
+    "test/test_output.py::test_rst_multiline_with_links",
+    "test/test_output.py::test_rst_with_empty_values_in_first_column",
+    "test/test_regression.py::test_escape_empty_cell_in_first_column_in_rst"
+  ],
+  "difficulty": "medium",
+  "f2p_seed": [
+    "test/test_output.py::test_rst",
+    "test/test_output.py::test_rst_headerless",
+    "test/test_output.py::test_rst_multiline",
+    "test/test_output.py::test_rst_multiline_with_empty_cells",
+    "test/test_output.py::test_rst_multiline_with_empty_cells_headerless",
+    "test/test_output.py::test_rst_multiline_with_links",
+    "test/test_output.py::test_rst_with_empty_values_in_first_column",
+    "test/test_regression.py::test_escape_empty_cell_in_first_column_in_rst"
+  ],
+  "file": "tabulate/__init__.py",
+  "files": [
+    "tabulate/__init__.py"
+  ],
+  "has_hidden_tests": true,
+  "id": "tf-tabulate-imp-21f72a5a",
+  "k": 0,
+  "metrics": {
+    "body_statements": 14,
+    "complexity": 6,
+    "covering_tests": 8,
+    "f2p_covering": 8,
+    "generated_cases": 16,
+    "has_docstring": false
+  },
+  "operators": [
+    "body_removal"
+  ],
+  "repo": "tabulate",
+  "seed": 42,
+  "symbol": "_rst_escape_first_column",
+  "type": "implement",
+  "version": "0.10.0"
+}

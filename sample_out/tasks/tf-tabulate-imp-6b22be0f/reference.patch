@@ -1,0 +1,16 @@
+--- a/tabulate/__init__.py
++++ b/tabulate/__init__.py
+@@ -2571,7 +2571,12 @@
+ 
+ def _build_row(padded_cells, colwidths, colaligns, rowfmt):
+     "Return a string which represents a row of data cells."
+-    raise NotImplementedError('TODO: implement _build_row')
++    if not rowfmt:
++        return None
++    if callable(rowfmt):
++        return rowfmt(padded_cells, colwidths, colaligns)
++    else:
++        return _build_simple_row(padded_cells, rowfmt)
+ 
+ 
+ def _append_basic_row(lines, padded_cells, colwidths, colaligns, rowfmt, rowalign=None):

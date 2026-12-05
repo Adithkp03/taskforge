@@ -1,0 +1,38 @@
+{
+  "answer_key": {
+    "edits": [
+      "compare_flip@L163: 'is' -> 'is not'"
+    ]
+  },
+  "covering": [
+    "tests/test_cachedmethod.py::UnboundMethodTest::test_class_call_keyword_receiver",
+    "tests/test_cachedmethod.py::UnboundMethodTest::test_class_call_without_instance"
+  ],
+  "difficulty": "easy",
+  "f2p_seed": [
+    "tests/test_cachedmethod.py::UnboundMethodTest::test_class_call_keyword_receiver"
+  ],
+  "file": "src/cachetools/_descriptor.py",
+  "files": [
+    "src/cachetools/_descriptor.py"
+  ],
+  "has_hidden_tests": false,
+  "id": "tf-cachetools-bug-20229f4a",
+  "k": 1,
+  "metrics": {
+    "body_statements": 12,
+    "complexity": 5,
+    "covering_tests": 2,
+    "f2p_covering": 1,
+    "generated_cases": 0,
+    "mutations": 1
+  },
+  "operators": [
+    "compare_flip"
+  ],
+  "repo": "cachetools",
+  "seed": 42,
+  "symbol": "_Unbound.__pop_receiver",
+  "type": "bugfix",
+  "version": "7.3.6"
+}

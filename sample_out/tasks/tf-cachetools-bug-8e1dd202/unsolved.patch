@@ -1,0 +1,29 @@
+--- a/src/cachetools/_cachedmethod.py
++++ b/src/cachetools/_cachedmethod.py
+@@ -87,7 +87,7 @@
+                             # A recursive call would wait for its own
+                             # pending call forever, so it calls the
+                             # method again.
+-                            self.__misses += 1
++                            self.__misses += 2
+                             recursive = True
+                             break
+                         cond.wait()
+@@ -98,7 +98,7 @@
+                             return result
+                         except KeyError:
+                             self.__pending[key] = get_ident()
+-                            self.__misses += 1
++                            self.__misses += 0
+                             recursive = False
+                 if recursive:
+                     return method(self._obj, *args, **kwargs)
+@@ -172,7 +172,7 @@
+         class Wrapper(_WrapperBase):
+             def __init__(self, obj, descriptor):
+                 super().__init__(obj, descriptor, method, cache, key)
+-                self.__hits = self.__misses = 0
++                self.__hits = self.__misses = 1
+ 
+             def __call__(self, /, *args, **kwargs):
+                 cache = self.cache

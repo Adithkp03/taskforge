@@ -1,0 +1,37 @@
+{
+  "answer_key": {
+    "edits": [
+      "body of random_sample removed"
+    ]
+  },
+  "covering": [
+    "toolz/tests/test_itertoolz.py::test_random_sample"
+  ],
+  "difficulty": "easy",
+  "f2p_seed": [
+    "toolz/tests/test_itertoolz.py::test_random_sample"
+  ],
+  "file": "toolz/itertoolz.py",
+  "files": [
+    "toolz/itertoolz.py"
+  ],
+  "has_hidden_tests": false,
+  "id": "tf-toolz-imp-a18bbc5d",
+  "k": 0,
+  "metrics": {
+    "body_statements": 4,
+    "complexity": 2,
+    "covering_tests": 1,
+    "f2p_covering": 1,
+    "generated_cases": 0,
+    "has_docstring": true
+  },
+  "operators": [
+    "body_removal"
+  ],
+  "repo": "toolz",
+  "seed": 42,
+  "symbol": "random_sample",
+  "type": "implement",
+  "version": "1.2.0"
+}

@@ -1,0 +1,191 @@
+{
+ "generated": 62,
+ "validated": 62,
+ "accepted": 61,
+ "rejected": 1,
+ "by_repo": {
+  "cachetools": 24,
+  "tabulate": 14,
+  "toolz": 23
+ },
+ "by_type": {
+  "bugfix": 38,
+  "implement": 23
+ },
+ "by_difficulty": {
+  "easy": 20,
+  "hard": 14,
+  "medium": 27
+ },
+ "by_operator": {
+  "boolean_literal": 4,
+  "compare_flip": 6,
+  "constant_off_by_one": 14,
+  "condition_negation": 20,
+  "arithmetic_swap": 6,
+  "body_removal": 23,
+  "boolean_swap": 2,
+  "compare_boundary": 3
+ },
+ "operator_entropy_bits": 2.57,
+ "distinct_functions": 38,
+ "distinct_files": 9,
+ "distinct_patches": 61,
+ "statement_similarity_mean": 0.456,
+ "statement_similarity_max": 0.975,
+ "same_function_same_type_pairs": 10,
+ "kill_ratio_mean": 0.926,
+ "kill_ratio_min": 0.5,
+ "hidden_tests_total": 206,
+ "tasks_with_hidden": 20,
+ "f2p_median": 10,
+ "reject_reasons": {
+  "statement_leaks_solution": 1
+ },
+ "generation_stats": {
+  "cachetools": {
+   "attempts": 0,
+   "rejected_no_f2p": 0,
+   "rejected_other": 0,
+   "rejected_timeout": 0
+  },
+  "tabulate": {
+   "attempts": 11,
+   "rejected_no_f2p": 0,
+   "rejected_other": 0,
+   "rejected_timeout": 0
+  },
+  "toolz": {
+   "attempts": 0,
+   "rejected_no_f2p": 0,
+   "rejected_other": 0,
+   "rejected_timeout": 0
+  }
+ },
+ "content_sha256": "23a0112201c4366f886f8b94883e8d5ca839aed509178efb6c3abf7c8ed10776",
+ "seed": 42,
+ "repro": {
+  "identical": true,
+  "sha_a": "49e72289ed3477965ac7574f9a023372968fece16bd9e10714c362b67f0e5369",
+  "sha_b": "49e72289ed3477965ac7574f9a023372968fece16bd9e10714c362b67f0e5369",
+  "tasks": 3,
+  "seed": 7,
+  "note": "two independent --fresh runs, tabulate, seed 7"
+ },
+ "solvers": {
+  "search": {
+   "resolved": 24,
+   "evaluated": 61,
+   "by": {
+    "difficulty:easy": [
+     14,
+     20
+    ],
+    "difficulty:hard": [
+     3,
+     14
+    ],
+    "difficulty:medium": [
+     7,
+     27
+    ],
+    "repo:cachetools": [
+     10,
+     24
+    ],
+    "repo:tabulate": [
+     3,
+     14
+    ],
+    "repo:toolz": [
+     11,
+     23
+    ],
+    "type:bugfix": [
+     24,
+     38
+    ],
+    "type:implement": [
+     0,
+     23
+    ]
+   }
+  },
+  "null": {
+   "resolved": 0,
+   "evaluated": 61,
+   "by": {
+    "difficulty:easy": [
+     0,
+     20
+    ],
+    "difficulty:hard": [
+     0,
+     14
+    ],
+    "difficulty:medium": [
+     0,
+     27
+    ],
+    "repo:cachetools": [
+     0,
+     24
+    ],
+    "repo:tabulate": [
+     0,
+     14
+    ],
+    "repo:toolz": [
+     0,
+     23
+    ],
+    "type:bugfix": [
+     0,
+     38
+    ],
+    "type:implement": [
+     0,
+     23
+    ]
+   }
+  },
+  "oracle": {
+   "resolved": 61,
+   "evaluated": 61,
+   "by": {
+    "difficulty:easy": [
+     20,
+     20
+    ],
+    "difficulty:hard": [
+     14,
+     14
+    ],
+    "difficulty:medium": [
+     27,
+     27
+    ],
+    "repo:cachetools": [
+     24,
+     24
+    ],
+    "repo:tabulate": [
+     14,
+     14
+    ],
+    "repo:toolz": [
+     23,
+     23
+    ],
+    "type:bugfix": [
+     38,
+     38
+    ],
+    "type:implement": [
+     23,
+     23
+    ]
+   }
+  }
+ }
+}

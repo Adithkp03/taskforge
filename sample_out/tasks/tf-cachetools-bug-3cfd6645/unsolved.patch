@@ -1,0 +1,29 @@
+--- a/src/cachetools/_cached.py
++++ b/src/cachetools/_cached.py
+@@ -32,7 +32,7 @@
+                 if pending[k] == get_ident():
+                     # A recursive call would wait for its own pending
+                     # call forever, so it calls the function again.
+-                    misses += 1
++                    misses += 0
+                     recursive = True
+                     break
+                 cond.wait()
+@@ -126,7 +126,7 @@
+             hits += 1
+             return result
+         except KeyError:
+-            misses += 1
++            misses += 0
+         v = func(*args, **kwargs)
+         try:
+             cache[k] = v
+@@ -137,7 +137,7 @@
+     def cache_clear():
+         nonlocal hits, misses
+         cache.clear()
+-        hits = misses = 0
++        hits = misses = 1
+ 
+     def cache_info():
+         return info(hits, misses)

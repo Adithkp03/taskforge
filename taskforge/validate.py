@@ -66,7 +66,7 @@ def leaks(task_dir: Path, task: dict) -> list:
     for line in (task_dir / "unsolved.patch").read_text().splitlines():
         if line.startswith("-") and not line.startswith("---"):
             s = line[1:].strip()
-            if len(s) >= 25 and s in stmt:
+            if len(s) >= 12 and not s.startswith(("import ", "from ")) and s in stmt:
                 out.append(s)
     return out
 

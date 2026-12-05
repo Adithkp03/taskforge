@@ -1,0 +1,11 @@
+--- a/tabulate/__init__.py
++++ b/tabulate/__init__.py
+@@ -175,7 +175,7 @@
+ def _grid_line_with_colons(colwidths, colaligns):
+     """Return a horizontal line with optional colons to indicate column's alignment
+     in a grid table."""
+-    if colaligns:
++    if not colaligns:
+         colaligns = [""] * len(colwidths)
+     segments = "+".join(
+         _grid_segment_with_colons(w, a) for a, w in zip(colaligns, colwidths)

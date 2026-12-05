@@ -1,0 +1,57 @@
+{
+  "answer_key": {
+    "edits": [
+      "boolean_literal@L102: 'False' -> 'True'"
+    ]
+  },
+  "covering": [
+    "tests/test_cachedmethod.py::CacheMethodTest::test_cond_nospace",
+    "tests/test_cachedmethod.py::CacheMethodTest::test_cond_pending_keyword",
+    "tests/test_cachedmethod.py::CacheMethodTest::test_decorator_attributes",
+    "tests/test_cachedmethod.py::CacheMethodTest::test_decorator_cond_info",
+    "tests/test_cachedmethod.py::CacheMethodTest::test_decorator_lock_cond_info",
+    "tests/test_cachedmethod.py::CacheMethodTest::test_decorator_pickle_info",
+    "tests/test_cachedmethod.py::DictMethodTest::test_decorator_attributes",
+    "tests/test_cachedmethod.py::DictMethodTest::test_decorator_cond_info",
+    "tests/test_cachedmethod.py::DictMethodTest::test_decorator_lock_cond_info",
+    "tests/test_cachedmethod.py::DictMethodTest::test_decorator_pickle_info",
+    "tests/test_threading.py::ThreadingTest::test_cachedmethod_cond",
+    "tests/test_threading.py::ThreadingTest::test_cachedmethod_cond_recursion",
+    "tests/test_threading.py::ThreadingTest::test_cachedmethod_cond_recursive_error",
+    "tests/test_threading.py::ThreadingTest::test_cachedmethod_lock_cond",
+    "tests/test_threading.py::ThreadingTest::test_cachedmethod_unrelated_lock_cond"
+  ],
+  "difficulty": "easy",
+  "f2p_seed": [
+    "tests/test_cachedmethod.py::CacheMethodTest::test_cond_nospace",
+    "tests/test_cachedmethod.py::CacheMethodTest::test_decorator_cond_info",
+    "tests/test_cachedmethod.py::CacheMethodTest::test_decorator_lock_cond_info",
+    "tests/test_cachedmethod.py::CacheMethodTest::test_decorator_pickle_info",
+    "tests/test_cachedmethod.py::DictMethodTest::test_decorator_cond_info",
+    "tests/test_cachedmethod.py::DictMethodTest::test_decorator_lock_cond_info",
+    "tests/test_cachedmethod.py::DictMethodTest::test_decorator_pickle_info"
+  ],
+  "file": "src/cachetools/_cachedmethod.py",
+  "files": [
+    "src/cachetools/_cachedmethod.py"
+  ],
+  "has_hidden_tests": false,
+  "id": "tf-cachetools-bug-1418da78",
+  "k": 1,
+  "metrics": {
+    "body_statements": 46,
+    "complexity": 11,
+    "covering_tests": 15,
+    "f2p_covering": 7,
+    "generated_cases": 0,
+    "mutations": 1
+  },
+  "operators": [
+    "boolean_literal"
+  ],
+  "repo": "cachetools",
+  "seed": 42,
+  "symbol": "_condition_info",
+  "type": "bugfix",
+  "version": "7.3.6"
+}

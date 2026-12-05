@@ -1,0 +1,50 @@
+{
+  "answer_key": {
+    "edits": [
+      "body of _locked removed"
+    ]
+  },
+  "covering": [
+    "tests/test_cached.py::CacheWrapperTest::test_decorator_attributes_lock",
+    "tests/test_cached.py::CacheWrapperTest::test_decorator_clear_lock",
+    "tests/test_cached.py::CacheWrapperTest::test_decorator_lock",
+    "tests/test_cached.py::CacheWrapperTest::test_zero_size_cache_decorator_lock",
+    "tests/test_cached.py::DictWrapperTest::test_decorator_attributes_lock",
+    "tests/test_cached.py::DictWrapperTest::test_decorator_clear_lock",
+    "tests/test_cached.py::DictWrapperTest::test_decorator_lock",
+    "tests/test_threading.py::ThreadingTest::test_cached_lock"
+  ],
+  "difficulty": "hard",
+  "f2p_seed": [
+    "tests/test_cached.py::CacheWrapperTest::test_decorator_attributes_lock",
+    "tests/test_cached.py::CacheWrapperTest::test_decorator_clear_lock",
+    "tests/test_cached.py::CacheWrapperTest::test_decorator_lock",
+    "tests/test_cached.py::CacheWrapperTest::test_zero_size_cache_decorator_lock",
+    "tests/test_cached.py::DictWrapperTest::test_decorator_attributes_lock",
+    "tests/test_cached.py::DictWrapperTest::test_decorator_clear_lock",
+    "tests/test_cached.py::DictWrapperTest::test_decorator_lock"
+  ],
+  "file": "src/cachetools/_cached.py",
+  "files": [
+    "src/cachetools/_cached.py"
+  ],
+  "has_hidden_tests": false,
+  "id": "tf-cachetools-imp-535f0a07",
+  "k": 0,
+  "metrics": {
+    "body_statements": 17,
+    "complexity": 6,
+    "covering_tests": 8,
+    "f2p_covering": 7,
+    "generated_cases": 0,
+    "has_docstring": false
+  },
+  "operators": [
+    "body_removal"
+  ],
+  "repo": "cachetools",
+  "seed": 42,
+  "symbol": "_locked",
+  "type": "implement",
+  "version": "7.3.6"
+}

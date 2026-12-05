@@ -1,0 +1,8 @@
+{
+ "identical": true,
+ "sha_a": "49e72289ed3477965ac7574f9a023372968fece16bd9e10714c362b67f0e5369",
+ "sha_b": "49e72289ed3477965ac7574f9a023372968fece16bd9e10714c362b67f0e5369",
+ "tasks": 3,
+ "seed": 7,
+ "note": "two independent --fresh runs, tabulate, seed 7"
+}

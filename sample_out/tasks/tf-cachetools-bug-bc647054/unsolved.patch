@@ -1,0 +1,15 @@
+--- a/src/cachetools/_cached.py
++++ b/src/cachetools/_cached.py
+@@ -123,10 +123,10 @@
+         k = key(*args, **kwargs)
+         try:
+             result = cache[k]
+-            hits += 1
++            hits += 0
+             return result
+         except KeyError:
+-            misses += 1
++            misses += 2
+         v = func(*args, **kwargs)
+         try:
+             cache[k] = v

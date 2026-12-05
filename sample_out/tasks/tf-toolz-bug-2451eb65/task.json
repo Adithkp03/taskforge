@@ -1,0 +1,67 @@
+{
+  "answer_key": {
+    "edits": [
+      "condition_negation@L988: 'sigspec is None' -> 'not (sigspec is None)'",
+      "boolean_literal@L994: 'True' -> 'False'"
+    ]
+  },
+  "covering": [
+    "toolz/tests/test_curried.py::test_reduce",
+    "toolz/tests/test_curried.py::test_sorted",
+    "toolz/tests/test_curried.py::test_take",
+    "toolz/tests/test_curried_doctests.py::test_doctests",
+    "toolz/tests/test_functoolz.py::test_curry_call",
+    "toolz/tests/test_functoolz.py::test_curry_comparable",
+    "toolz/tests/test_functoolz.py::test_curry_doesnot_transmogrify",
+    "toolz/tests/test_functoolz.py::test_curry_is_like_partial",
+    "toolz/tests/test_functoolz.py::test_curry_kwargs",
+    "toolz/tests/test_functoolz.py::test_curry_on_classmethods",
+    "toolz/tests/test_functoolz.py::test_curry_passes_errors",
+    "toolz/tests/test_functoolz.py::test_curry_simple",
+    "toolz/tests/test_functoolz.py::test_curry_subclassable",
+    "toolz/tests/test_functoolz.py::test_memoize_curried",
+    "toolz/tests/test_functoolz.py::test_memoize_curry_cache",
+    "toolz/tests/test_functoolz.py::test_memoize_key",
+    "toolz/tests/test_inspect_args.py::test_func_keyword",
+    "toolz/tests/test_inspect_args.py::test_introspect_curry_partial_py3",
+    "toolz/tests/test_inspect_args.py::test_introspect_curry_valid_py3",
+    "toolz/tests/test_inspect_args.py::test_is_valid",
+    "toolz/tests/test_inspect_args.py::test_is_valid_curry",
+    "toolz/tests/test_inspect_args.py::test_is_valid_py3",
+    "toolz/tests/test_serialization.py::test_curried_qualname",
+    "toolz/tests/test_serialization.py::test_flip"
+  ],
+  "difficulty": "medium",
+  "f2p_seed": [
+    "toolz/tests/test_curried.py::test_reduce",
+    "toolz/tests/test_functoolz.py::test_curry_passes_errors",
+    "toolz/tests/test_inspect_args.py::test_func_keyword",
+    "toolz/tests/test_inspect_args.py::test_introspect_curry_valid_py3",
+    "toolz/tests/test_inspect_args.py::test_is_valid",
+    "toolz/tests/test_inspect_args.py::test_is_valid_py3"
+  ],
+  "file": "toolz/functoolz.py",
+  "files": [
+    "toolz/functoolz.py"
+  ],
+  "has_hidden_tests": true,
+  "id": "tf-toolz-bug-2451eb65",
+  "k": 2,
+  "metrics": {
+    "body_statements": 7,
+    "complexity": 3,
+    "covering_tests": 24,
+    "f2p_covering": 6,
+    "generated_cases": 3,
+    "mutations": 2
+  },
+  "operators": [
+    "boolean_literal",
+    "condition_negation"
+  ],
+  "repo": "toolz",
+  "seed": 42,
+  "symbol": "is_valid_args",
+  "type": "bugfix",
+  "version": "1.2.0"
+}

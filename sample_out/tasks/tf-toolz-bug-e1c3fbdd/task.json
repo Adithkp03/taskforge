@@ -1,0 +1,39 @@
+{
+  "answer_key": {
+    "edits": [
+      "condition_negation@L767: \"hasattr(seq, '__len__')\" -> \"not hasattr(seq, '__len__')\"",
+      "constant_off_by_one@L769: '1' -> '2'"
+    ]
+  },
+  "covering": [
+    "toolz/tests/test_itertoolz.py::test_count"
+  ],
+  "difficulty": "medium",
+  "f2p_seed": [
+    "toolz/tests/test_itertoolz.py::test_count"
+  ],
+  "file": "toolz/itertoolz.py",
+  "files": [
+    "toolz/itertoolz.py"
+  ],
+  "has_hidden_tests": true,
+  "id": "tf-toolz-bug-e1c3fbdd",
+  "k": 2,
+  "metrics": {
+    "body_statements": 3,
+    "complexity": 3,
+    "covering_tests": 1,
+    "f2p_covering": 1,
+    "generated_cases": 11,
+    "mutations": 2
+  },
+  "operators": [
+    "condition_negation",
+    "constant_off_by_one"
+  ],
+  "repo": "toolz",
+  "seed": 42,
+  "symbol": "count",
+  "type": "bugfix",
+  "version": "1.2.0"
+}

@@ -1,0 +1,92 @@
+{
+  "answer_key": {
+    "edits": [
+      "condition_negation@L1136: 'isinstance(s, (str, bytes))' -> 'not isinstance(s, (str, bytes))'"
+    ]
+  },
+  "covering": [
+    "test/test_internal.py::test_align_column_decimal",
+    "test/test_internal.py::test_align_column_decimal_with_incorrect_thousand_separators",
+    "test/test_internal.py::test_align_column_decimal_with_thousand_separators",
+    "test/test_internal.py::test_align_column_multiline",
+    "test/test_internal.py::test_align_column_none",
+    "test/test_output.py::test_double_grid_multiline",
+    "test/test_output.py::test_fancy_grid_multiline",
+    "test/test_output.py::test_grid_multiline",
+    "test/test_output.py::test_heavy_grid_multiline",
+    "test/test_output.py::test_intfmt_with_colors",
+    "test/test_output.py::test_mixed_grid_multiline",
+    "test/test_output.py::test_plain_multiline",
+    "test/test_output.py::test_plain_multiline_with_links",
+    "test/test_output.py::test_presto_multiline",
+    "test/test_output.py::test_pretty_multiline",
+    "test/test_output.py::test_pretty_multiline_with_links",
+    "test/test_output.py::test_psql_multiline",
+    "test/test_output.py::test_rounded_grid_multiline",
+    "test/test_output.py::test_rst_multiline",
+    "test/test_output.py::test_rst_multiline_with_links",
+    "test/test_output.py::test_simple_grid_multiline",
+    "test/test_output.py::test_simple_multiline",
+    "test/test_output.py::test_simple_multiline_with_links",
+    "test/test_regression.py::test_88_256_ANSI_color_codes",
+    "test/test_regression.py::test_alignment_of_colored_cells",
+    "test/test_regression.py::test_alignment_of_decimal_numbers_with_ansi_color",
+    "test/test_regression.py::test_alignment_of_link_cells",
+    "test/test_regression.py::test_alignment_of_link_text_cells",
+    "test/test_regression.py::test_ansi_color_bold_and_fgcolor",
+    "test/test_regression.py::test_ansi_color_for_decimal_numbers",
+    "test/test_regression.py::test_ansi_color_in_table_cells",
+    "test/test_regression.py::test_colorclass_colors"
+  ],
+  "difficulty": "easy",
+  "f2p_seed": [
+    "test/test_output.py::test_double_grid_multiline",
+    "test/test_output.py::test_fancy_grid_multiline",
+    "test/test_output.py::test_grid_multiline",
+    "test/test_output.py::test_heavy_grid_multiline",
+    "test/test_output.py::test_intfmt_with_colors",
+    "test/test_output.py::test_mixed_grid_multiline",
+    "test/test_output.py::test_plain_multiline",
+    "test/test_output.py::test_plain_multiline_with_links",
+    "test/test_output.py::test_presto_multiline",
+    "test/test_output.py::test_pretty_multiline",
+    "test/test_output.py::test_pretty_multiline_with_links",
+    "test/test_output.py::test_psql_multiline",
+    "test/test_output.py::test_rounded_grid_multiline",
+    "test/test_output.py::test_rst_multiline",
+    "test/test_output.py::test_rst_multiline_with_links",
+    "test/test_output.py::test_simple_grid_multiline",
+    "test/test_output.py::test_simple_multiline",
+    "test/test_output.py::test_simple_multiline_with_links",
+    "test/test_regression.py::test_88_256_ANSI_color_codes",
+    "test/test_regression.py::test_alignment_of_colored_cells",
+    "test/test_regression.py::test_alignment_of_link_cells",
+    "test/test_regression.py::test_alignment_of_link_text_cells",
+    "test/test_regression.py::test_ansi_color_bold_and_fgcolor",
+    "test/test_regression.py::test_ansi_color_for_decimal_numbers",
+    "test/test_regression.py::test_ansi_color_in_table_cells"
+  ],
+  "file": "tabulate/__init__.py",
+  "files": [
+    "tabulate/__init__.py"
+  ],
+  "has_hidden_tests": true,
+  "id": "tf-tabulate-bug-00d20fe1",
+  "k": 1,
+  "metrics": {
+    "body_statements": 6,
+    "complexity": 4,
+    "covering_tests": 32,
+    "f2p_covering": 25,
+    "generated_cases": 16,
+    "mutations": 1
+  },
+  "operators": [
+    "condition_negation"
+  ],
+  "repo": "tabulate",
+  "seed": 42,
+  "symbol": "_visible_width",
+  "type": "bugfix",
+  "version": "0.10.0"
+}

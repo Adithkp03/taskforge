@@ -1,0 +1,61 @@
+{
+  "answer_key": {
+    "edits": [
+      "body of ttl_cache removed"
+    ]
+  },
+  "covering": [
+    "tests/test_func.py::TTLDecoratorTest::test_decorator",
+    "tests/test_func.py::TTLDecoratorTest::test_decorator_clear",
+    "tests/test_func.py::TTLDecoratorTest::test_decorator_lock",
+    "tests/test_func.py::TTLDecoratorTest::test_decorator_method",
+    "tests/test_func.py::TTLDecoratorTest::test_decorator_needs_rlock",
+    "tests/test_func.py::TTLDecoratorTest::test_decorator_nocache",
+    "tests/test_func.py::TTLDecoratorTest::test_decorator_typed",
+    "tests/test_func.py::TTLDecoratorTest::test_decorator_unbound",
+    "tests/test_func.py::TTLDecoratorTest::test_decorator_user_function",
+    "tests/test_func.py::TTLDecoratorTest::test_stacked_decorators",
+    "tests/test_func.py::TTLDecoratorTest::test_ttl_datetime",
+    "tests/test_func.py::TTLDecoratorTest::test_ttl_expire",
+    "tests/test_func.py::TTLDecoratorTest::test_ttl_expire_unbound"
+  ],
+  "difficulty": "medium",
+  "f2p_seed": [
+    "tests/test_func.py::TTLDecoratorTest::test_decorator",
+    "tests/test_func.py::TTLDecoratorTest::test_decorator_clear",
+    "tests/test_func.py::TTLDecoratorTest::test_decorator_lock",
+    "tests/test_func.py::TTLDecoratorTest::test_decorator_method",
+    "tests/test_func.py::TTLDecoratorTest::test_decorator_needs_rlock",
+    "tests/test_func.py::TTLDecoratorTest::test_decorator_nocache",
+    "tests/test_func.py::TTLDecoratorTest::test_decorator_typed",
+    "tests/test_func.py::TTLDecoratorTest::test_decorator_unbound",
+    "tests/test_func.py::TTLDecoratorTest::test_decorator_user_function",
+    "tests/test_func.py::TTLDecoratorTest::test_stacked_decorators",
+    "tests/test_func.py::TTLDecoratorTest::test_ttl_datetime",
+    "tests/test_func.py::TTLDecoratorTest::test_ttl_expire",
+    "tests/test_func.py::TTLDecoratorTest::test_ttl_expire_unbound"
+  ],
+  "file": "src/cachetools/func.py",
+  "files": [
+    "src/cachetools/func.py"
+  ],
+  "has_hidden_tests": false,
+  "id": "tf-cachetools-imp-ff3245a3",
+  "k": 0,
+  "metrics": {
+    "body_statements": 5,
+    "complexity": 3,
+    "covering_tests": 13,
+    "f2p_covering": 13,
+    "generated_cases": 0,
+    "has_docstring": true
+  },
+  "operators": [
+    "body_removal"
+  ],
+  "repo": "cachetools",
+  "seed": 42,
+  "symbol": "ttl_cache",
+  "type": "implement",
+  "version": "7.3.6"
+}

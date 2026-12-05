@@ -1,0 +1,63 @@
+{
+  "answer_key": {
+    "edits": [
+      "compare_flip@L961: 'is' -> 'is not'"
+    ]
+  },
+  "covering": [
+    "toolz/tests/test_curried.py::test_curried_namespace",
+    "toolz/tests/test_curried.py::test_curried_operator",
+    "toolz/tests/test_curried_doctests.py::test_doctests",
+    "toolz/tests/test_functoolz.py::test_memoize",
+    "toolz/tests/test_functoolz.py::test_memoize_curried",
+    "toolz/tests/test_functoolz.py::test_memoize_curry_cache",
+    "toolz/tests/test_functoolz.py::test_memoize_key",
+    "toolz/tests/test_functoolz.py::test_memoize_key_signature",
+    "toolz/tests/test_functoolz.py::test_memoize_kwargs",
+    "toolz/tests/test_functoolz.py::test_memoize_on_classmethods",
+    "toolz/tests/test_functoolz.py::test_memoize_partial",
+    "toolz/tests/test_functoolz.py::test_memoize_wrapped",
+    "toolz/tests/test_inspect_args.py::test_inspect_signature_property",
+    "toolz/tests/test_inspect_args.py::test_inspect_wrapped_property",
+    "toolz/tests/test_inspect_args.py::test_introspect_curry_py3",
+    "toolz/tests/test_inspect_args.py::test_is_arity",
+    "toolz/tests/test_inspect_args.py::test_num_required_args",
+    "toolz/tests/test_signatures.py::test_for_coverage"
+  ],
+  "difficulty": "easy",
+  "f2p_seed": [
+    "toolz/tests/test_curried.py::test_curried_namespace",
+    "toolz/tests/test_curried.py::test_curried_operator",
+    "toolz/tests/test_functoolz.py::test_memoize_curry_cache",
+    "toolz/tests/test_functoolz.py::test_memoize_key_signature",
+    "toolz/tests/test_inspect_args.py::test_inspect_signature_property",
+    "toolz/tests/test_inspect_args.py::test_inspect_wrapped_property",
+    "toolz/tests/test_inspect_args.py::test_introspect_curry_py3",
+    "toolz/tests/test_inspect_args.py::test_is_arity",
+    "toolz/tests/test_inspect_args.py::test_num_required_args",
+    "toolz/tests/test_signatures.py::test_for_coverage"
+  ],
+  "file": "toolz/functoolz.py",
+  "files": [
+    "toolz/functoolz.py"
+  ],
+  "has_hidden_tests": false,
+  "id": "tf-toolz-bug-d9baa1c8",
+  "k": 1,
+  "metrics": {
+    "body_statements": 4,
+    "complexity": 4,
+    "covering_tests": 18,
+    "f2p_covering": 10,
+    "generated_cases": 0,
+    "mutations": 1
+  },
+  "operators": [
+    "compare_flip"
+  ],
+  "repo": "toolz",
+  "seed": 42,
+  "symbol": "num_required_args",
+  "type": "bugfix",
+  "version": "1.2.0"
+}

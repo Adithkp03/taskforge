@@ -1,0 +1,20 @@
+--- a/toolz/itertoolz.py
++++ b/toolz/itertoolz.py
+@@ -732,7 +732,7 @@
+             # If seq defines __len__, then
+             # we can quickly calculate where no_pad starts
+             end = len(seq) % n
+-            if prev[end - 1] is no_pad or prev[end] is not no_pad:
++            if not (prev[end - 1] is no_pad or prev[end] is not no_pad):
+                 raise LookupError(
+                     'The sequence passed to `parition_all` has invalid length'
+                 )
+@@ -748,7 +748,7 @@
+                 if prev[mid] is no_pad:
+                     hi = mid
+                 else:
+-                    lo = mid + 1
++                    lo = mid - 1
+             yield prev[:lo]
+     else:
+         yield prev

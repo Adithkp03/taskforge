@@ -1,0 +1,39 @@
+{
+  "answer_key": {
+    "edits": [
+      "arithmetic_swap@L248: '+' -> '-'"
+    ]
+  },
+  "covering": [
+    "test/test_output.py::test_moinmoin",
+    "test/test_output.py::test_moinmoin_headerless"
+  ],
+  "difficulty": "easy",
+  "f2p_seed": [
+    "test/test_output.py::test_moinmoin",
+    "test/test_output.py::test_moinmoin_headerless"
+  ],
+  "file": "tabulate/__init__.py",
+  "files": [
+    "tabulate/__init__.py"
+  ],
+  "has_hidden_tests": true,
+  "id": "tf-tabulate-bug-aa4053c4",
+  "k": 1,
+  "metrics": {
+    "body_statements": 3,
+    "complexity": 2,
+    "covering_tests": 2,
+    "f2p_covering": 2,
+    "generated_cases": 13,
+    "mutations": 1
+  },
+  "operators": [
+    "arithmetic_swap"
+  ],
+  "repo": "tabulate",
+  "seed": 42,
+  "symbol": "_moin_row_with_attrs",
+  "type": "bugfix",
+  "version": "0.10.0"
+}

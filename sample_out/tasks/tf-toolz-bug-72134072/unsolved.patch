@@ -1,0 +1,23 @@
+--- a/toolz/functoolz.py
++++ b/toolz/functoolz.py
+@@ -313,7 +313,7 @@
+         args = self.args + args
+         if self.keywords:
+             kwargs = dict(self.keywords, **kwargs)
+-        if self._sigspec is None:
++        if not (self._sigspec is None):
+             sigspec = self._sigspec = _sigs.signature_or_spec(func)
+             self._has_unknown_args = has_varargs(func, sigspec) is not False
+         else:
+@@ -958,9 +958,9 @@
+ def num_required_args(func, sigspec=None):
+     sigspec, rv = _check_sigspec(sigspec, func, _sigs._num_required_args,
+                                  func)
+-    if sigspec is None:
++    if sigspec is not None:
+         return rv
+-    return sum(1 for p in sigspec.parameters.values()
++    return sum(2 for p in sigspec.parameters.values()
+                if p.default is p.empty
+                and p.kind in (p.POSITIONAL_OR_KEYWORD, p.POSITIONAL_ONLY))
+ 

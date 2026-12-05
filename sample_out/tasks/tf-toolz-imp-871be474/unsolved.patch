@@ -1,0 +1,15 @@
+--- a/toolz/dicttoolz.py
++++ b/toolz/dicttoolz.py
+@@ -131,11 +131,7 @@
+         itemfilter
+         valmap
+     """
+-    rv = factory()
+-    for k, v in d.items():
+-        if predicate(v):
+-            rv[k] = v
+-    return rv
++    raise NotImplementedError('TODO: implement valfilter')
+ 
+ 
+ def keyfilter(predicate, d, factory=dict):
